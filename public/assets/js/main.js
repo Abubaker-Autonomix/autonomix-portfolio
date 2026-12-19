@@ -98,13 +98,26 @@ document.querySelectorAll('.intro h2, .sec-head:not(.price-head) h2, .team h2, .
 // ---------- Numbers: pinned section, the big digit rolls to the next value as you scroll ----------
 (function () {
   const sec = document.getElementById('numbers');
-  const vals = sec.dataset.values.split(',').map(Number);
+  const vals = sec.dataset.values.split(',').map(v => v.trim());
   const items = [...sec.querySelectorAll('.num-item')];
   const dots = [...sec.querySelectorAll('.num-dots i')];
   const imgs = (sec.dataset.images || '').split(',').filter(Boolean); // photo shown inside the digit for each stat
   const bigA = sec.querySelector('.big');
   const firstStrip = bigA.querySelector('.strip');
-  for (let k = 0; k < 10; k++) { const s = document.createElement('span'); s.textContent = k; firstStrip.appendChild(s); }
+  const stripVals = ['0', ...vals];
+  stripVals.forEach(v => {
+    const s = document.createElement('span');
+    if (v.endsWith('+')) {
+      s.append(v.slice(0, -1));
+      const p = document.createElement('small');
+      p.className = 'plus';
+      p.textContent = '+';
+      s.appendChild(p);
+    } else {
+      s.textContent = v;
+    }
+    firstStrip.appendChild(s);
+  });
   // Two identical layers stacked: the photo inside the digit cross-fades from one layer to the other
   const bigB = bigA.cloneNode(true);
   bigA.parentNode.appendChild(bigB);
@@ -132,7 +145,7 @@ document.querySelectorAll('.intro h2, .sec-head:not(.price-head) h2, .team h2, .
       }
       shownImg = idx;
     }
-    const t = i < 0 ? 'translateY(0)' : `translateY(-${vals[i] * 10}%)`; // digit 0 until the section is reached
+    const t = i < 0 ? 'translateY(0)' : `translateY(-${((i + 1) * 100) / stripVals.length}%)`; // digit 0 until the section is reached
     strips.forEach(s => { s.style.transform = t; });
   }
   function update() {
@@ -397,69 +410,125 @@ if (!reduce && fine) {
   }
 })();
 
-// ---------- Pricing: the three plan cards stand in a 3D ring (120 degrees apart) that turns forever ----------
+// ---------- Pricing: 3 categories, 3D ring ----------
 (function () {
   const stage = document.querySelector('.plans');
-  const plans = [...stage.querySelectorAll('.plan')];
-  const natural0 = () => (stage.clientWidth - 2 * 20) / 3; // current card width in the old 3-column grid (gap 20px)
+  const toggle = document.getElementById('toggle');
+  if (!stage) return;
+
+  const SECTIONS = [
+    [
+      { title: 'Starter', desc: 'A focused chatbot for one job.', points: ['Single-purpose AI chatbot (FAQ or support)', 'Trained on your content', 'Website or WhatsApp embed', 'Live in 1 to 2 weeks'], label: 'AI Solution', price: 'from <span>$59</span>', btn: 'Start this', featured: false },
+      { title: 'Studio', desc: 'RAG or voice agent on your data.', points: ['Document ingestion and vector search', 'Citation-backed answers or live voice', 'Tested on your real data', 'Live deployment and handover'], label: 'AI Solution', price: 'from <span>$99</span>', btn: 'Start this', featured: true },
+      { title: 'Signature', desc: 'A complete AI system built around your business.', points: ['Custom agentic AI systems', 'Multi-step agents that take actions', 'Human-in-the-loop controls', 'Deployment and training'], label: 'AI Solution', price: 'from <span>$399</span>', btn: 'Start this', featured: false }
+    ],
+    [
+      { title: 'Website Plugin Integration', desc: 'Add AI and automation to your existing website.', points: ['AI chatbot or smart search on your current site', 'WhatsApp, CRM, payment and email integrations', 'Works with your existing site, no rebuild', 'Tested and handed over with documentation'], label: 'Web Development', price: 'from <span>$59</span>', btn: 'Get a quote', featured: false },
+      { title: 'Custom Software', desc: 'Built around how your business runs.', points: ['Web apps, dashboards and internal tools', 'Backend services and APIs', 'Integrations with your existing tools', 'Scoped after a free discovery call'], label: 'Custom Software', price: '<span>Custom quote</span>', btn: 'Get a quote', featured: true },
+      { title: 'ERP Customization', desc: 'Make your ERP fit the way you work.', points: ['ERP modules, reports and workflows', 'Automation of repetitive back-office tasks', 'Connect your ERP with other systems and AI', 'Scoped after a free discovery call'], label: 'ERP Development', price: '<span>Custom quote</span>', btn: 'Get a quote', featured: false }
+    ],
+    [
+      { title: 'Embedded Engineer', desc: 'A forward deployed engineer (FDE) inside your team.', points: ['Works inside your team, tools and chat', 'Builds directly on your data and systems', 'Weekly demos and progress reports', 'Cancel with notice'], label: 'Enterprise AI', price: 'from <span>$299</span> <small style="font-size:.5em;opacity:.65;font-weight:400">/month</small>', btn: 'Book a call', featured: true }
+    ]
+  ];
+
+  const natural0 = () => (stage.clientWidth - 2 * 20) / 3;
   const ring = document.createElement('div'); ring.className = 'p-ring';
   const spin = document.createElement('div'); spin.className = 'p-spin';
   ring.appendChild(spin);
-  plans.forEach((plan, i) => {
-    const card = document.createElement('div'); card.className = 'p-card'; card.style.setProperty('--i', i);
-    const front = document.createElement('div'); front.className = 'p-face';
-    plan.classList.add('in'); front.appendChild(plan);
-    // second face for when the card is seen from behind: a copy that is not clickable and hidden from screen readers
-    const back = document.createElement('div'); back.className = 'p-face p-back';
-    const copy = plan.cloneNode(true);
-    copy.classList.remove('reveal'); copy.setAttribute('aria-hidden', 'true'); copy.setAttribute('inert', '');
-    copy.querySelectorAll('a').forEach(a => a.setAttribute('tabindex', '-1'));
-    back.appendChild(copy);
-    card.append(front, back); spin.appendChild(card);
-  });
   stage.textContent = ''; stage.appendChild(ring); stage.classList.add('p-stage');
+
+  let currentCount = 3;
+  let STEP = 120;
+  let angle = 0, speed = 11, target = 0, holding = false, lastT = performance.now(), wheelAcc = 0, wheelLock = 0, lastWheel = 0;
+
+  function buildPlanEl(d) {
+    const art = document.createElement('article');
+    art.className = 'plan reveal in' + (d.featured ? ' featured' : '');
+    art.innerHTML = '<h3>' + d.title + '</h3><p>' + d.desc + '</p><ul>' +
+      d.points.map(p => '<li>' + p + '</li>').join('') +
+      '</ul><span class="price-label">' + d.label + '</span><div class="price">' + d.price + '</div>' +
+      '<a href="#contact" class="btn' + (d.featured ? '' : ' dark') + '">' + d.btn + '</a>';
+    return art;
+  }
+
   const size = () => {
-    // 92% of today's card width: with the 3D perspective the card facing you then looks the same size as before
-    const pw = natural0(); // same width as before, so the text wraps exactly as it did; the face is scaled to 92% in CSS to offset the 3D perspective
+    const pw = natural0();
     stage.style.setProperty('--pw', pw + 'px');
-    stage.style.setProperty('--pr', (pw * 0.74) + "px");
+    stage.style.setProperty('--pr', currentCount === 1 ? '0px' : (pw * 0.56) + 'px');
     const ph = Math.max(...[...stage.querySelectorAll('.p-face:not(.p-back) .plan')].map(p => { p.style.height = 'auto'; const h = p.offsetHeight; p.style.height = ''; return h; }));
     stage.style.setProperty('--ph', ph + 'px');
   };
-  new ResizeObserver(size).observe(stage); size();
-  // The turning is driven here (not by a CSS animation):
-  //  - by itself it turns slowly;
-  //  - while the cursor is on a card the ring stops with the nearest card facing you;
-  //  - scrolling the wheel there brings the NEXT card (down) or the PREVIOUS card (up) around, one card per scroll step.
+
+  function renderSection(idx) {
+    const list = SECTIONS[idx] || SECTIONS[0];
+    currentCount = list.length;
+    STEP = currentCount > 1 ? 360 / currentCount : 0;
+    stage.style.setProperty('--step-deg', STEP + 'deg');
+    spin.textContent = '';
+    list.forEach((d, i) => {
+      const plan = buildPlanEl(d);
+      const card = document.createElement('div'); card.className = 'p-card'; card.style.setProperty('--i', i);
+      const front = document.createElement('div'); front.className = 'p-face';
+      front.appendChild(plan);
+      const back = document.createElement('div'); back.className = 'p-face p-back';
+      const copy = plan.cloneNode(true);
+      copy.classList.remove('reveal'); copy.setAttribute('aria-hidden', 'true'); copy.setAttribute('inert', '');
+      copy.querySelectorAll('a').forEach(a => a.setAttribute('tabindex', '-1'));
+      back.appendChild(copy);
+      card.append(front, back); spin.appendChild(card);
+    });
+    angle = 0; target = 0; holding = false; speed = currentCount === 1 ? 0 : 11;
+    size();
+  }
+
+  renderSection(0);
+  new ResizeObserver(size).observe(stage);
+
+  if (toggle) {
+    const tabs = [...toggle.querySelectorAll('button')];
+    tabs.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        tabs.forEach((b, j) => {
+          b.classList.toggle('on', j === idx);
+          b.setAttribute('aria-selected', j === idx ? 'true' : 'false');
+        });
+        renderSection(idx);
+      });
+    });
+  }
+
   const spinEl = stage.querySelector('.p-spin');
   const narrow = matchMedia('(max-width:860px)');
-  const BASE_SPEED = 11, STEP = 120;          // degrees per second / degrees per card
-  let angle = 0, speed = BASE_SPEED, target = 0, holding = false, lastT = performance.now(), wheelAcc = 0, wheelLock = 0, lastWheel = 0;
-  const snap = a => Math.round(a / STEP) * STEP;
+  const BASE_SPEED = 11;
+  const snap = a => STEP ? Math.round(a / STEP) * STEP : 0;
   stage.addEventListener('mouseover', e => {
+    if (currentCount === 1) return;
     const onCard = !!(e.target.closest && e.target.closest('.p-card'));
-    if (onCard && !holding) { holding = true; target = snap(angle + speed * 0.25); }   // stop on the nearest card
-    if (!onCard && holding) { holding = false; speed = 0; }                            // let go: pick the slow turn back up smoothly
+    if (onCard && !holding) { holding = true; target = snap(angle + speed * 0.25); }
+    if (!onCard && holding) { holding = false; speed = 0; }
   });
   stage.addEventListener('mouseleave', () => { if (holding) { holding = false; speed = 0; } });
   stage.addEventListener('wheel', e => {
-    if (!holding || narrow.matches || reduce) return;        // cursor not on a card: the page scrolls as usual
+    if (!holding || currentCount === 1 || narrow.matches || reduce) return;
     e.preventDefault();
-    e.stopPropagation();                                      // keep the page's own smooth-scroll from also moving
+    e.stopPropagation();
     const now = performance.now();
-    if (now - lastWheel > 200) wheelAcc = 0;                  // a new gesture starts from zero
+    if (now - lastWheel > 200) wheelAcc = 0;
     lastWheel = now;
-    if (now < wheelLock) return;                              // still turning to the previous card: ignore extra ticks
+    if (now < wheelLock) return;
     wheelAcc += e.deltaY * (e.deltaMode === 1 ? 32 : 1);
     if (Math.abs(wheelAcc) > 30) {
-      target += (wheelAcc > 0 ? 1 : -1) * STEP;               // one card per scroll gesture
+      target += (wheelAcc > 0 ? 1 : -1) * STEP;
       wheelAcc = 0; wheelLock = now + 650;
     }
   }, { passive: false });
   if (!reduce) (function frame(t) {
     const dt = Math.min(0.25, (t - lastT) / 1000); lastT = t;
-    if (holding) {
-      angle += (target - angle) * (1 - Math.pow(0.002, dt));   // ease onto the chosen card
+    if (currentCount === 1) {
+      angle = 0;
+    } else if (holding) {
+      angle += (target - angle) * (1 - Math.pow(0.002, dt));
     } else {
       speed = lerp(speed, BASE_SPEED, 1 - Math.pow(0.05, dt));
       angle += speed * dt;

@@ -1,0 +1,130 @@
+/* About Photo Flip Card (#team .af-card) — isolated .af- styles */
+#team .af-card {
+  --af-gold: #B8860B;
+  perspective: 1200px;
+  outline: none;
+  cursor: pointer;
+}
+
+#team .af-inner {
+  display: grid;
+  width: 100%;
+  transform-style: preserve-3d;
+  transition: transform 800ms cubic-bezier(.16, 1, .3, 1);
+}
+
+#team .af-front,
+#team .af-back {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 200px 200px 12px 12px;
+  overflow: hidden;
+}
+
+#team .af-front .team-arch {
+  width: 100%;
+  height: 100%;
+}
+
+#team .af-back {
+  transform: rotateY(180deg);
+  background: #000000 !important;
+  background-image: none !important;
+  border: 0;
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#team .af-sign-svg {
+  width: 62%;
+  height: auto;
+  display: block;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 900ms cubic-bezier(.16, 1, .3, 1) 350ms;
+}
+
+#team .af-sign-svg path {
+  stroke: var(--af-gold);
+}
+
+#team .af-sign-real {
+  width: 62%;
+  aspect-ratio: 3 / 1.4;
+  background-color: var(--af-gold);
+  -webkit-mask: var(--af-sign-url) center / contain no-repeat;
+  mask: var(--af-sign-url) center / contain no-repeat;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 900ms cubic-bezier(.16, 1, .3, 1) 350ms;
+}
+
+#team .af-back.has-img .af-sign-svg {
+  display: none;
+}
+
+/* Flip triggers gated on .af-ready */
+#team .af-card.af-ready.is-flipped .af-inner {
+  transform: rotateY(180deg);
+}
+
+#team .af-card.af-ready.is-flipped .af-sign-svg,
+#team .af-card.af-ready.is-flipped .af-sign-real {
+  clip-path: inset(0 0 0 0);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #team .af-card.af-ready:hover .af-inner,
+  #team .af-card.af-ready:focus-visible .af-inner {
+    transform: rotateY(180deg);
+  }
+
+  #team .af-card.af-ready:hover .af-sign-svg,
+  #team .af-card.af-ready:hover .af-sign-real,
+  #team .af-card.af-ready:focus-visible .af-sign-svg,
+  #team .af-card.af-ready:focus-visible .af-sign-real {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+#team .af-card.af-ready:focus-visible {
+  outline: 2px solid var(--accent, #ff5c28);
+  outline-offset: 4px;
+  border-radius: 200px 200px 12px 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #team .af-inner {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  #team .af-front,
+  #team .af-back {
+    transform: none !important;
+    transition: opacity 150ms ease;
+  }
+
+  #team .af-back {
+    opacity: 0;
+  }
+
+  #team .af-sign-svg,
+  #team .af-sign-real {
+    clip-path: none !important;
+    transition: none !important;
+  }
+
+  #team .af-card.af-ready.is-flipped .af-front,
+  #team .af-card.af-ready:hover .af-front,
+  #team .af-card.af-ready:focus-visible .af-front {
+    opacity: 0;
+  }
+
+  #team .af-card.af-ready.is-flipped .af-back,
+  #team .af-card.af-ready:hover .af-back,
+  #team .af-card.af-ready:focus-visible .af-back {
+    opacity: 1;
+  }
+}
