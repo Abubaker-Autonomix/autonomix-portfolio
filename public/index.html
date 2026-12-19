@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autonomix® — AI Engineering Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<!-- CONTENT: Header -->
+<header class="nav">
+  <a href="#top" class="logo">Autonomix®</a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false">Menu</button>
+</header>
+<nav class="overlay" id="overlay">
+  <a href="#services">Services</a>
+  <a href="#numbers">Numbers</a>
+  <a href="#team">Studio</a>
+  <a href="#process">Process</a>
+  <a href="#pricing">Pricing</a>
+  <a href="#faq">FAQ</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<div class="page" id="page">
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <!-- CONTENT: Hero intro -->
+    <p class="hero-intro"><b>Autonomix®</b> is an independent AI engineering studio building voice agents, RAG systems and automations that do real work. Based in Faisalabad, Pakistan, working worldwide.</p>
+    <!-- CONTENT: Hero 3D carousel (the four live projects). Cards spin around a vertical axis; see .ring in style.css -->
+    <div class="stack" aria-hidden="true">
+      <div class="ring"><div class="spin">
+        <div class="card c1" style="--i:0"><small>Live project</small><b>CiteSource</b></div>
+        <div class="card c2" style="--i:1"><small>Service</small><b>RAG chatbots</b></div>
+        <div class="card c3" style="--i:2"><small>Live project</small><b>Voice Agent</b></div>
+        <div class="card c4" style="--i:3"><small>Service</small><b>n8n automation</b></div>
+        <div class="card c5" style="--i:4"><small>Live project</small><b>Web Crawler</b></div>
+        <div class="card c6" style="--i:5"><small>Service</small><b>Full-stack AI apps</b></div>
+        <div class="card c7" style="--i:6"><small>Live project</small><b>PDF Chat</b></div>
+        <div class="card c8" style="--i:7"><small>Service</small><b>Voice agents</b></div>
+      </div></div>
+    </div>
+    <!-- CONTENT: Hero wordmark and year -->
+    <h1 class="wordmark">Autonomix<sup>®</sup></h1>
+    <span class="years">© 2026</span>
+  </section>
+
+  <!-- INTRO -->
+  <section class="intro reveal">
+    <!-- CONTENT: Hero headline -->
+    <h2>Autonomix® brings <em>ideas</em> and <em>engineering</em> together, turning scattered work into clear, reliable automation.</h2>
+    <!-- CONTENT: Hero paragraphs -->
+    <div class="cols">
+      <p>I keep the process clear and focused. Nothing ships without a reason, and nothing runs without a human who can stop it.</p>
+      <p>I stay small by choice. You talk to the person building your system, and you see the work as it grows, step by step.</p>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <!-- CONTENT: Marquee band -->
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <span>Agents in Motion.</span><span>Agents in Motion.</span><span>Agents in Motion.</span><span>Agents in Motion.</span>
+      <span>Agents in Motion.</span><span>Agents in Motion.</span><span>Agents in Motion.</span><span>Agents in Motion.</span>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services" class="services">
+    <div class="sec-head reveal">
+      <!-- CONTENT: Services heading -->
+      <p class="label">SERVICES</p>
+      <h2>If you’re looking for clarity in automation, let’s build it together.</h2>
+      <a href="#contact" class="btn">Get Started</a>
+    </div>
+    <!-- CONTENT: Services rows -->
+    <div class="svc-list">
+      <article class="svc reveal"><span class="idx" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg></span><p>Voice agents that answer in real time, built on your own knowledge.</p>
+        <ul><li>Speech-to-text (Whisper)</li><li>Voice output (ElevenLabs)</li><li>Fast replies (Groq)</li><li>Knowledge base (ChromaDB)</li><li>Conversation logging (SQLite)</li></ul></article>
+      <article class="svc reveal"><span class="idx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12.5h5"/></svg></span><p>Chatbots that answer from your documents and cite each source.</p>
+        <ul><li>Document ingestion &amp; chunking</li><li>Embeddings &amp; vector search</li><li>Citation-backed answers</li><li>Match-threshold tuning</li><li>Web &amp; PDF sources</li></ul></article>
+      <article class="svc reveal"><span class="idx" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7 6h10M6 8l5 8M18 8l-5 8"/></svg></span><p>Workflows and WhatsApp automations that take work off your team.</p>
+        <ul><li>n8n workflows</li><li>WhatsApp bots (Wasender, Twilio)</li><li>Webhooks &amp; API integrations</li><li>Scheduled pipelines</li><li>Human approval steps</li></ul></article>
+      <article class="svc reveal"><span class="idx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5M3 16l9 5 9-5"/></svg></span><p>End-to-end AI products: backend, frontend and deployment, shipped live.</p>
+        <ul><li>FastAPI backends</li><li>React frontends</li><li>PostgreSQL (Neon, pgvector)</li><li>Railway deployment</li><li>Live links, not slides</li></ul></article>
+    </div>
+  </section>
+
+  <!-- NUMBERS -->
+  <!-- CONFIRM: counts must stay true. Do not raise without real proof. -->
+  <!-- CONTENT: Stats counters -->
+  <!-- Pinned: the heading stays, the big number on the right changes as you scroll (values in data-values, same order as the items) -->
+  <section id="numbers" class="numbers" data-values="4,5,3" data-images="assets/images/stat-1.png,assets/images/stat-2.png,assets/images/stat-3.png" data-size="cover,cover,auto 118%" data-pos="center,center,center 0%">
+    <div class="num-pin">
+      <div class="num-left">
+        <h2 class="num-title">Autonomix®<br>In Numbers</h2>
+        <div class="num-items">
+          <div class="num-item on"><h3><span class="sr">4 </span>Live Projects</h3><p>Four flagship builds, deployed and running: CiteSource, Voice Agent, Web Crawler and PDF Chat.</p></div>
+          <div class="num-item"><h3><span class="sr">5 </span>Core Services</h3><p>Voice agents, RAG, chatbots, n8n automation and full-stack AI apps in one place.</p></div>
+          <div class="num-item"><h3><span class="sr">3 </span>Fiverr Gigs</h3><p>Chatbot, Voice AI agent and RAG chatbot: focused offers with a clear scope.</p></div>
+        </div>
+        <div class="num-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+      </div>
+      <div class="num-right" aria-hidden="true">
+        <div class="big"><span class="digit"><span class="strip"></span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AWARDS -->
+  <!-- CONTENT: Stack & Training list -->
+  <section class="awards">
+    <p class="label">STACK &amp; TRAINING</p>
+    <ul>
+      <li><span>Panaversity / PIAIC</span><span>AI Agent Factory curriculum</span><b>Trained</b></li>
+      <li><span>Claude Certified Associate: Foundations</span><span>Certification</span><b>In progress</b></li>
+      <li><span>LangChain</span><span>RAG &amp; agent pipelines</span><b>Live</b></li>
+      <li><span>n8n</span><span>Workflow automation</span><b>Live</b></li>
+      <li class="hl"><span>Railway</span><span>Deployment</span><b>Live</b></li>
+      <li><span>pgvector + Neon</span><span>Vector search &amp; database</span><b>Live</b></li>
+    </ul>
+  </section>
+
+  <!-- TEAM -->
+  <section id="team" class="team">
+    <!-- CONTENT: About statement -->
+    <div class="reveal">
+      <p class="label">ABOUT</p>
+      <h2>Built by one engineer, Autonomix® began as a simple belief about AI: it should do real work, clearly, with a human in control.</h2>
+    </div>
+    <!-- CONTENT: About cards -->
+    <div class="people">
+      <figure class="reveal"><div class="portrait p1" role="img" aria-label="Portrait of Abubaker"></div><figcaption><b>Abubaker</b>Founder &amp; AI Engineer</figcaption></figure>
+      <figure class="reveal"><div class="portrait p2"><h3>How I work</h3><p>Approval-first agents.</p><p>Live links, not slides.</p><p>Plain-language handover.</p></div></figure>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process" class="process">
+    <!-- CONTENT: Process -->
+    <p class="label">THE PROCESS</p>
+    <div class="steps">
+      <div class="step reveal"><span>01</span><h3>Discover</h3><p>I learn the use case, the data you have and what done looks like.</p></div>
+      <div class="step reveal"><span>02</span><h3>Architect</h3><p>I design the agent or RAG pipeline, with human approval where it matters.</p></div>
+      <div class="step reveal"><span>03</span><h3>Build &amp; Test</h3><p>I build in FastAPI and LangChain and test on your real data.</p></div>
+      <div class="step reveal"><span>04</span><h3>Deploy &amp; Support</h3><p>I go live on Railway and stay available for fixes.</p></div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <!-- HIDDEN until a real, permitted review exists. Remove the hidden attribute to show. -->
+  <!-- CONTENT: Client reflections -->
+  <section class="testi" hidden>
+    <p class="label">Client reflections</p>
+    <div class="slider" id="slider">
+      <blockquote class="active">“[[REVIEW_QUOTE]]”<cite>[[REVIEW_NAME]] — [[REVIEW_ROLE]]</cite></blockquote>
+      <blockquote>“[[REVIEW_QUOTE]]”<cite>[[REVIEW_NAME]] — [[REVIEW_ROLE]]</cite></blockquote>
+      <blockquote>“[[REVIEW_QUOTE]]”<cite>[[REVIEW_NAME]] — [[REVIEW_ROLE]]</cite></blockquote>
+    </div>
+    <div class="dots" id="dots"></div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" class="pricing">
+    <div class="sec-head price-head">
+      <!-- CONTENT: Pricing label (static, toggle behavior removed: button is disabled) -->
+      <div class="toggle" id="toggle"><button class="on" type="button" disabled>Per project</button></div>
+      <!-- CONTENT: Pricing heading (large, sits behind the 3D cards) -->
+      <h2 class="price-title">Pricing</h2>
+    </div>
+    <!-- DRAFT scope. Edit to match real gig scope. -->
+    <!-- CONTENT: Pricing cards -->
+    <div class="plans">
+      <article class="plan reveal"><h3>Starter</h3><p>A focused chatbot for one job.</p>
+        <ul><li>Single-purpose AI chatbot (FAQ or support)</li><li>Your content connected</li><li>Website or WhatsApp embed</li><li>Live deployment</li></ul>
+        <div class="price">from <span>[[PRICE_STARTER]]</span></div><a href="#contact" class="btn dark">Start this</a></article>
+      <article class="plan featured reveal"><h3>Studio</h3><p>RAG or voice agent on your data.</p>
+        <ul><li>Document ingestion &amp; vector search</li><li>Citation-backed answers or live voice</li><li>Tuned on your real data</li><li>Live deployment</li></ul>
+        <div class="price">from <span>[[PRICE_STUDIO]]</span></div><a href="#contact" class="btn">Start this</a></article>
+      <article class="plan reveal"><h3>Signature</h3><p>A complete agentic system.</p>
+        <ul><li>n8n workflows + backend + frontend</li><li>Human approval steps</li><li>Integrations (WhatsApp, APIs)</li><li>Live deployment</li></ul>
+        <div class="price">from <span>[[PRICE_SIGNATURE]]</span></div><a href="#contact" class="btn dark">Start this</a></article>
+    </div>
+  </section>
+
+  <!-- NOTES -->
+  <!-- FUTURE NOTES: Railway fastembed fix / Supabase to Neon move / WhatsApp sandbox limits / Approval-first agents -->
+  <!-- CONTENT: Notes -->
+  <section class="notes reveal">
+    <p class="label">NOTES</p>
+    <a href="#" class="note"><time>[[NOTE_DATE]]</time><h3>Why every RAG answer should show its source</h3><p>Answers without sources are guesses. Here is how I tune matches and attach citations so users can verify every reply.</p></a>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <h2 class="label big-label">Let’s Talk!</h2>
+    <form id="form" class="madlib">
+      <!-- CONTENT: Contact sentence (prototype: button does nothing, type="button") -->
+      <p>Hey Autonomix®, my name is <input name="name" placeholder="name" required> and I’m writing from <input name="company" placeholder="company" required>. I’d like to <input name="goal" placeholder="describe your project" required>. My budget is roughly
+        <select name="budget" required><option value="" disabled selected>select a budget</option><option>Under [[PRICE_STARTER]]</option><option>[[PRICE_STARTER]] to [[PRICE_STUDIO]]</option><option>[[PRICE_STUDIO]] and above</option><option>Not sure yet</option></select>
+        and I’d like to start
+        <select name="time" required><option value="" disabled selected>choose a timeframe</option><option>As soon as possible</option><option>Within 2 weeks</option><option>This month</option><option>Just exploring</option></select>.
+        You can contact me at <input type="email" name="email" placeholder="email address" required>. Looking forward to your reply!</p>
+      <button class="btn" type="button">Get in Touch</button>
+      <p class="thanks" id="thanks" hidden>Thank you — we’ll be in touch within two working days.</p>
+    </form>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="faq">
+    <!-- CONTENT: FAQ -->
+    <p class="label">QUESTIONS, ANSWERED.</p>
+    <details open><summary>How do you start a new project?</summary><p>We begin with a short conversation, by call or WhatsApp, about the problem, the data you already have and what done looks like. Then I send a fixed-scope plan before any work starts.</p></details>
+    <details><summary>Can you help with strategy, not just code?</summary><p>Yes. Before building, I check whether AI is the right tool. If a simple automation does the job, I will say so.</p></details>
+    <details><summary>How long does a typical project take?</summary><p>Chatbot: [[TIME_CHATBOT]]. RAG or voice agent: [[TIME_RAG_VOICE]]. Full system: [[TIME_SYSTEM]].</p></details>
+    <details><summary>What if I don’t know exactly what I need?</summary><p>That is the most common starting point. We begin with a small proof of concept on your real data, so you can see what works before committing.</p></details>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="foot-top">
+    <!-- CONTENT: Footer newsletter (prototype: non-functional) -->
+    <p>Occasional notes on building AI agents that work in production. No spam.</p>
+    <form class="news" onsubmit="return false"><input type="email" placeholder="Email address"><button type="button">Subscribe</button></form>
+  </div>
+  <!-- CONTENT: Footer links -->
+  <div class="foot-links">
+    <div><h4>Social</h4><a href="#" data-todo="[[LINKEDIN_URL]]">LinkedIn</a><a href="#" data-todo="[[GITHUB_URL]]">GitHub</a><a href="#" data-todo="[[FIVERR_URL]]">Fiverr</a><a href="#" data-todo="[[UPWORK_URL]]">Upwork</a></div>
+    <div><h4>Legal</h4><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div>
+  </div>
+  <!-- CONTENT: Footer wordmark and copyright -->
+  <div class="foot-word">Autonomix®</div>
+  <p class="copy">© 2026 Autonomix. All rights reserved.</p>
+</footer>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
