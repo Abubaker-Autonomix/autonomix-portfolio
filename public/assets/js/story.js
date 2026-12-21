@@ -12,6 +12,17 @@ if ('IntersectionObserver' in window && !reduce) {
   chapters.forEach(c => c.classList.add('in'));
 }
 
+// the chapter nearest the middle of the screen is "active"; the others are softly blurred (see story.css)
+function markActive() {
+  const mid = innerHeight * 0.5;
+  let best = null, bestD = Infinity;
+  chapters.forEach(c => { const b = c.getBoundingClientRect(); const d = Math.abs(b.top + b.height / 2 - mid); if (d < bestD) { bestD = d; best = c; } });
+  chapters.forEach(c => c.classList.toggle('is-active', c === best));
+}
+addEventListener('scroll', markActive, { passive: true });
+addEventListener('resize', markActive);
+markActive();
+
 const bar = document.getElementById('progress');
 function progress() {
   const max = document.documentElement.scrollHeight - innerHeight;

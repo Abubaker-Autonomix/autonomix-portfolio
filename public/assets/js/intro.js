@@ -10,6 +10,12 @@
   if (!el) { root.classList.remove('is-intro'); return; }
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // a refresh always starts at the hero: the head script switched scroll restoration off for it, and the top is forced again
+  // while the intro plays, when it ends and shortly after (some browsers restore the old position late)
+  let isReload = false;
+  try { const nv = performance.getEntriesByType('navigation')[0]; isReload = !!(nv && nv.type === 'reload'); } catch (e) { /* ignore */ }
+  const toTop = () => scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  if (isReload) { toTop(); addEventListener('load', toTop); }
   const word = el.querySelector('.intro-word');
 
   let done = false, exiting = false;
@@ -19,6 +25,8 @@
     done = true;
     el.remove();
     root.classList.remove('is-intro');
+    if ('scrollRestoration' in history) history.scrollRestoration = 'auto'; // back/forward restore the scroll as usual again
+    if (isReload) { toTop(); setTimeout(toTop, 120); setTimeout(toTop, 500); }
     document.dispatchEvent(new CustomEvent('intro:done'));
     if (location.hash.length > 1) { // landed on /#section: jump there, no animation
       try { const t = document.querySelector(location.hash); if (t) t.scrollIntoView({ behavior: 'instant', block: 'start' }); } catch (e) { /* bad hash */ }

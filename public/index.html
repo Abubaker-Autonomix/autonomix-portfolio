@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>document.documentElement.classList.add('is-intro');setTimeout(function(){document.documentElement.classList.remove('is-intro');var i=document.getElementById('intro-screen');if(i)i.remove()},4700)</script>
+<script>document.documentElement.classList.add('is-intro');try{var n=performance.getEntriesByType('navigation')[0];if(n&&n.type==='reload'){history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search)}}catch(e){}setTimeout(function(){document.documentElement.classList.remove('is-intro');var i=document.getElementById('intro-screen');if(i)i.remove()},4700)</script>
 <noscript><style>#intro-screen{display:none}</style></noscript>
 <title>Abubaker Maqsood — Agentic AI Developer | Automation &amp; ERP Engineer</title>
 <link rel="icon" type="image/png" sizes="128x128" href="assets/images/favicon-dark.png">
@@ -375,6 +375,7 @@
 
 <script src="assets/js/intro.js" defer></script>
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/focus.js" defer></script>
 <script src="assets/js/how-i-work.js" defer></script>
 <script src="assets/js/workflow.js" defer></script>
 <script src="assets/js/about-flip.js" defer></script>

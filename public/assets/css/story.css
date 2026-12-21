@@ -120,3 +120,9 @@ p.sx-rise,ul.sx-rise,figure.sx-rise{display:block}
 }
 
 .sx-foot-links{display:flex;gap:22px;flex-wrap:wrap}
+
+/* chapters that are not in the middle of the screen are softly blurred; pointing at one brings it into focus */
+.js .sx-body{transition:filter .5s ease}
+.js .sx-chap:not(.is-active) .sx-body{filter:blur(3px)}
+.js .sx-chap:hover .sx-body{filter:none}
+@media(prefers-reduced-motion:reduce){.js .sx-chap:not(.is-active) .sx-body{filter:none}}

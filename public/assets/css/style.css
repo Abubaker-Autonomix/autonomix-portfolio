@@ -447,3 +447,20 @@ html.menu-open .logo{transform:none}
 
 /* hero name: whatever part of a card sits behind the name is blurred (the blur fades in from the top edge of the name) */
 .wordmark::before{content:"";position:absolute;inset:-.12em -1vw 0 -1vw;z-index:-1;pointer-events:none;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 30%,#000 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 30%,#000 100%)}
+
+/* services: only the row nearest the middle of the screen (.on) or the one you point at stays sharp; the others are softly blurred */
+.svc{filter:blur(3px);transition:padding .35s,background .35s,color .6s ease,filter .5s ease}
+.svc.on,.svc:hover{filter:none}
+
+/* ===== Focus and depth blur (premium touches) =====
+   1) menu: */ while you point at one link, the others soften */
+html.menu-open .overlay a{transition:opacity .8s ease calc(.35s + var(--i,0)*.07s),transform .9s cubic-bezier(.16,1,.3,1) calc(.35s + var(--i,0)*.07s),color .2s,filter .35s ease}
+html.menu-open .overlay:has(a:hover) a:not(:hover){filter:blur(3px);color:#8a8a8a}
+/* 3) and 4) the hero card ring and the pricing ring: cards turned away are blurred (--blur is set per card by focus.js) */
+.card .face,.p-face{filter:blur(var(--blur,0px))}
+/* 5) headings: words come in from blur as well as from below */
+.split .wi{filter:blur(8px);transition:transform 1.2s cubic-bezier(.16,1,.3,1),filter 1.2s ease;transition-delay:calc(var(--i)*.035s)}
+.split.in .wi{filter:none}
+/* 7) header: a very light blur behind it that fades out downward, so it still reads as transparent */
+.nav::before{content:"";position:absolute;inset:0 0 -14px 0;z-index:-1;pointer-events:none;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+html.menu-open .nav::before{display:none}

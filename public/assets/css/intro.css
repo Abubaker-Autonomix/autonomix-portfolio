@@ -85,7 +85,7 @@ html.is-intro .hero-intro,
 html.is-intro .years,
 html.is-intro .wordmark .ch { animation-play-state: paused; }
 html.is-intro .reveal.in { opacity: 0; transform: translateY(56px); }
-html.is-intro .split.in .wi { transform: translateY(110%); }
+html.is-intro .split.in .wi { transform: translateY(110%); filter: blur(8px); }
 html.is-intro .foot-word.in .ch { transform: translateY(105%); }
 
 @media (prefers-reduced-motion: reduce) {
