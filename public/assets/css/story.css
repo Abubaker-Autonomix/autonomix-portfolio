@@ -1,5 +1,5 @@
 /* ===== The Story page (story.html) =====
-   Dark editorial page: Bezoria for the big headings, Inter for everything else. Reuses style.css for fonts, tokens and .btn. */
+   Dark editorial page: Playfair Display for the big headings, Inter for everything else. Reuses style.css for fonts, tokens and .btn. */
 body.story{background:var(--ink);color:#fff}
 body.story .nav{background:rgba(10,10,10,.78);color:#fff;animation:none}
 body.story .logo-dark{display:none}

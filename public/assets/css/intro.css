@@ -43,7 +43,7 @@ html.is-intro body { overflow: hidden; }
 .intro-play .intro-logo { animation: intro-logo-in 600ms cubic-bezier(.2, .8, .2, 1) both; }
 @keyframes intro-logo-in { from { opacity: 0; transform: translateY(24px) scale(.96); } to { opacity: 1; transform: none; } }
 
-/* 2. the name, same face as the hero wordmark (Bezoria); letters rise one after another */
+/* 2. the name, same face as the hero wordmark (Playfair Display); letters rise one after another */
 .intro-word {
   font-family: var(--font-display, Georgia, serif);
   font-weight: 400;

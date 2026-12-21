@@ -365,7 +365,7 @@ if (!reduce && fine) {
   // size: 3 cards visible at once with gaps; radius chosen so neighbours (45 degrees apart) leave a gap
   const size = () => {
     const H = stack.offsetHeight, W = stack.offsetWidth;
-    const h = Math.min(H * 0.88, W / 2.75 / 0.68), w = h * 0.68;
+    const h = Math.min(H * 0.78, W / 2.75 / 0.68), w = h * 0.68;
     stack.style.setProperty('--h', h + 'px');
     stack.style.setProperty('--w', w + 'px');
     stack.style.setProperty('--r', (w * 1.45) + 'px');

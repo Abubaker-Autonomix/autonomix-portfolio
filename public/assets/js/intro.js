@@ -75,7 +75,7 @@
   const logo = el.querySelector('.intro-logo');
   const ready = [
     logo && logo.decode ? logo.decode().catch(() => {}) : null,
-    document.fonts && document.fonts.load ? document.fonts.load('1em Bezoria').catch(() => {}) : null
+    document.fonts && document.fonts.load ? document.fonts.load('1em "Playfair Display"').catch(() => {}) : null
   ].filter(Boolean);
   Promise.race([Promise.all(ready), new Promise(r => setTimeout(r, 600))]).then(begin);
 
