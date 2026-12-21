@@ -1,0 +1,97 @@
+/* ===== Intro (splash) screen: plays on every full load, then slides up and reveals the page =====
+   Isolated: every class and id starts with intro-. Only transform and opacity are animated. */
+
+/* no scrolling while the intro plays (html.is-intro is added in <head> and removed by intro.js) */
+html.is-intro,
+html.is-intro body { overflow: hidden; }
+
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  height: 100vh;
+  height: 100dvh;
+  background: #0a0a0a;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(0);
+  transition: transform 600ms cubic-bezier(.76, 0, .24, 1);
+  will-change: transform;
+}
+.intro-screen,
+.intro-screen * { cursor: auto !important; }
+
+.intro-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(14px, 2.2vh, 26px);
+  padding: 0 var(--pad, 24px);
+  text-align: center;
+  transition: opacity 300ms ease, transform 300ms ease;
+}
+
+/* 1. the AB logo */
+.intro-logo {
+  display: block;
+  height: clamp(100px, 22vh, 220px);
+  width: auto;
+  opacity: 0;
+}
+.intro-play .intro-logo { animation: intro-logo-in 600ms cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes intro-logo-in { from { opacity: 0; transform: translateY(24px) scale(.96); } to { opacity: 1; transform: none; } }
+
+/* 2. the name, same face as the hero wordmark (Bezoria); letters rise one after another */
+.intro-word {
+  font-family: var(--font-display, Georgia, serif);
+  font-weight: 400;
+  font-size: clamp(26px, 4.6vw, 70px);
+  line-height: .95;
+  letter-spacing: -.03em;
+  white-space: nowrap;
+}
+.intro-ch { display: inline-block; opacity: 0; }
+.intro-play .intro-ch { animation: intro-rise 500ms cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(250ms + var(--i) * 25ms); }
+@keyframes intro-rise { from { opacity: 0; transform: translateY(60%); } to { opacity: 1; transform: none; } }
+
+/* 3. the welcome line; words slide up out of a mask */
+.intro-welcome {
+  font: 400 clamp(14px, 1.5vw, 20px) / 1.5 Inter, system-ui, sans-serif;
+  letter-spacing: .01em;
+  color: rgba(255, 255, 255, .72);
+  max-width: min(92vw, 62ch);
+}
+.intro-welcome em { font-style: normal; color: var(--accent, #ff7a00); }
+.intro-w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .15em; margin-bottom: -.15em; }
+.intro-wi { display: inline-block; transform: translateY(115%); }
+.intro-play .intro-wi { animation: intro-up 550ms cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(550ms + var(--i) * 45ms); }
+@keyframes intro-up { from { transform: translateY(115%); } to { transform: none; } }
+
+.intro-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* exit: the content fades up and out while the whole panel slides up like a curtain */
+.intro-screen.intro-exit { transform: translateY(-100%); }
+.intro-exit .intro-content { opacity: 0; transform: translateY(-20px); }
+
+/* ----- keep the hero's own entrance animations waiting until the intro is gone -----
+   The site reveals things with CSS animations (nav, carousel, hero text, wordmark letters) and with .in classes added by
+   main.js's observer. While html.is-intro exists they stay in their hidden state; when it is removed they play with the
+   site's normal timings. */
+html.is-intro .nav,
+html.is-intro .stack,
+html.is-intro .hero-intro,
+html.is-intro .years,
+html.is-intro .wordmark .ch { animation-play-state: paused; }
+html.is-intro .reveal.in { opacity: 0; transform: translateY(56px); }
+html.is-intro .split.in .wi { transform: translateY(110%); }
+html.is-intro .foot-word.in .ch { transform: translateY(105%); }
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-screen { transition: opacity 250ms ease; }
+  .intro-screen.intro-exit { transform: none; opacity: 0; }
+  .intro-logo, .intro-ch { opacity: 1; animation: none !important; }
+  .intro-wi { transform: none; animation: none !important; }
+  .intro-content, .intro-exit .intro-content { transition: none; transform: none; opacity: 1; }
+}

@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('is-intro');setTimeout(function(){document.documentElement.classList.remove('is-intro');var i=document.getElementById('intro-screen');if(i)i.remove()},4700)</script>
+<noscript><style>#intro-screen{display:none}</style></noscript>
 <title>Abubaker Maqsood — Agentic AI Developer | Automation &amp; ERP Engineer</title>
 <link rel="icon" type="image/png" sizes="128x128" href="assets/images/favicon-dark.png">
 <link rel="icon" type="image/png" sizes="128x128" href="assets/images/favicon-dark.png" media="(prefers-color-scheme: light)">
@@ -15,8 +17,17 @@
 <link rel="stylesheet" href="assets/css/how-i-work.css">
 <link rel="stylesheet" href="assets/css/workflow.css">
 <link rel="stylesheet" href="assets/css/about-flip.css">
+<link rel="stylesheet" href="assets/css/intro.css">
 </head>
 <body>
+<div id="intro-screen" class="intro-screen" role="dialog" aria-label="Loading" aria-live="polite">
+  <span class="intro-sr">Loading Abubaker Maqsood</span>
+  <div class="intro-content" aria-hidden="true">
+    <img class="intro-logo" src="assets/images/logo-light.svg" alt="" width="320" height="234">
+    <div class="intro-word">Abubaker Maqsood</div>
+    <p class="intro-welcome">Welcome to my portfolio, a studio of <em>intelligent systems.</em></p>
+  </div>
+</div>
 <div class="cursor" id="cursor" aria-hidden="true"></div>
 
 <!-- CONTENT: Header -->
@@ -363,6 +374,7 @@
 </footer>
 </div>
 
+<script src="assets/js/intro.js" defer></script>
 <script src="assets/js/main.js" defer></script>
 <script src="assets/js/how-i-work.js" defer></script>
 <script src="assets/js/workflow.js" defer></script>
