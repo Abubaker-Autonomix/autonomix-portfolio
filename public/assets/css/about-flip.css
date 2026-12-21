@@ -38,30 +38,13 @@
   justify-content: center;
 }
 
-#team .af-sign-svg {
-  width: 62%;
+/* the back of the card shows the AB logo; it is revealed left to right while the card turns */
+#team .af-logo {
+  width: 58%;
   height: auto;
   display: block;
   clip-path: inset(0 100% 0 0);
   transition: clip-path 900ms cubic-bezier(.16, 1, .3, 1) 350ms;
-}
-
-#team .af-sign-svg path {
-  stroke: var(--af-gold);
-}
-
-#team .af-sign-real {
-  width: 62%;
-  aspect-ratio: 3 / 1.4;
-  background-color: var(--af-gold);
-  -webkit-mask: var(--af-sign-url) center / contain no-repeat;
-  mask: var(--af-sign-url) center / contain no-repeat;
-  clip-path: inset(0 100% 0 0);
-  transition: clip-path 900ms cubic-bezier(.16, 1, .3, 1) 350ms;
-}
-
-#team .af-back.has-img .af-sign-svg {
-  display: none;
 }
 
 /* Flip triggers gated on .af-ready */
@@ -69,8 +52,7 @@
   transform: rotateY(180deg);
 }
 
-#team .af-card.af-ready.is-flipped .af-sign-svg,
-#team .af-card.af-ready.is-flipped .af-sign-real {
+#team .af-card.af-ready.is-flipped .af-logo {
   clip-path: inset(0 0 0 0);
 }
 
@@ -80,10 +62,8 @@
     transform: rotateY(180deg);
   }
 
-  #team .af-card.af-ready:hover .af-sign-svg,
-  #team .af-card.af-ready:hover .af-sign-real,
-  #team .af-card.af-ready:focus-visible .af-sign-svg,
-  #team .af-card.af-ready:focus-visible .af-sign-real {
+  #team .af-card.af-ready:hover .af-logo,
+  #team .af-card.af-ready:focus-visible .af-logo {
     clip-path: inset(0 0 0 0);
   }
 }
@@ -110,8 +90,7 @@
     opacity: 0;
   }
 
-  #team .af-sign-svg,
-  #team .af-sign-real {
+  #team .af-logo {
     clip-path: none !important;
     transition: none !important;
   }
