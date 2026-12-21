@@ -85,8 +85,8 @@ html.menu-open .nav{background:transparent;color:#fff;-webkit-backdrop-filter:no
 .cursor.big{width:72px;height:72px;margin:-36px 0 0 -36px}
 .has-cursor,.has-cursor a,.has-cursor button,.has-cursor summary,.has-cursor select{cursor:none}
 .mag{will-change:translate}
-.wordmark{font-weight:900;letter-spacing:-.06em;line-height:.8;white-space:nowrap;font-size:clamp(30px,10.2vw,250px);padding-bottom:3vw;position:relative;z-index:3}
-.wordmark .sur{color:var(--accent);font-weight:900}
+.wordmark{font-weight:900;letter-spacing:-.06em;line-height:.8;white-space:nowrap;font-size:clamp(30px,11vw,270px);padding-bottom:3vw;position:relative;z-index:3}
+.wordmark .sur{color:var(--ink);font-weight:900}
 .years{position:absolute;right:var(--pad);bottom:3vw;font-weight:700;font-size:clamp(16px,2vw,28px);letter-spacing:-.02em}
 
 /* intro */
@@ -247,7 +247,7 @@ details[open]::details-content{block-size:auto}
 .foot-links h4{font-size:12px;text-transform:uppercase;color:#777;margin-bottom:12px;letter-spacing:.06em}
 .foot-links a{display:block;padding:3px 0;transition:color .2s}
 .foot-links a:hover{color:var(--accent)}
-.foot-word{font-size:clamp(28px,9.8vw,260px);white-space:nowrap;font-weight:900;letter-spacing:-.06em;line-height:.8;margin-bottom:20px}
+.foot-word{font-size:clamp(28px,10.6vw,280px);white-space:nowrap;font-weight:900;letter-spacing:-.06em;line-height:.8;margin-bottom:20px}
 .copy{color:#777;font-size:13px}
 
 /* reveal */
@@ -389,3 +389,59 @@ details[open]::details-content{block-size:auto}
 #pricing .toggle { display: inline-flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
 #pricing .toggle button { cursor: pointer; }
 #pricing .toggle button:not(.on) { opacity: 0.55; }
+
+/* ===== Typography =====
+   Bezoria: name, hero title and major section headings only.
+   Inter: everything else (body, nav, buttons, labels, cards, forms). */
+@font-face{font-family:"Bezoria";src:url("../fonts/Bezoria.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
+:root{--font-display:"Bezoria",Georgia,"Times New Roman",serif;--font-body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+body{font-family:var(--font-body)}
+button,input,select,textarea{font-family:inherit}
+h1,h2,.logo,.wordmark,.foot-word,.num-title,.big-label,.sec-head .price-title,.team-copy h2,.intro h2{font-family:var(--font-display);font-weight:400;font-synthesis:none}
+h2,.team-copy h2,.num-title,.big-label{letter-spacing:-.015em}
+h2,.team-copy h2{line-height:1.08}
+.logo{letter-spacing:0}
+.wordmark,.foot-word{letter-spacing:-.03em;line-height:.9}
+.wordmark .sur{font-weight:400}
+.sec-head .price-title{letter-spacing:-.03em;line-height:.9}
+.awards h2{margin-bottom:.45em}
+.team-copy h2{margin-bottom:.35em}
+
+/* ===== Hero name: cursor reveals the role ("Agentic AI Developer") =====
+   The name is masked away under the cursor; the role letters, spread across the name's width, show only there. */
+@property --r{syntax:"<length>";inherits:true;initial-value:0px}
+.wordmark,.foot-word{position:relative;display:block;width:fit-content;--x:-999px;--y:-999px;--r:0px;transition:--r .25s ease}
+.wordmark.active,.foot-word.active{--r:70px}
+.wordmark .base,.foot-word .base{display:inline-block;padding:.12em 0 .3em;margin:-.12em 0 -.3em;-webkit-mask-image:radial-gradient(circle var(--r) at var(--x) calc(var(--y) + .12em),transparent 98%,#000 100%);mask-image:radial-gradient(circle var(--r) at var(--x) calc(var(--y) + .12em),transparent 98%,#000 100%)}
+.wordmark .skill,.foot-word .skill{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;color:var(--accent);font-weight:700;font-synthesis:weight;font-size:.8em;line-height:1;pointer-events:none;-webkit-mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),#000 98%,transparent 100%);mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),#000 98%,transparent 100%)}
+
+/* ===== Header logo ("ab." monogram): dark version on the white header, light version on the dark menu ===== */
+.logo{line-height:0}
+.logo-img{display:block;height:40px;width:auto}
+.logo-light{display:none}
+html.menu-open .logo-dark{display:none}
+html.menu-open .logo-light{display:block}
+@media(max-width:640px){.logo-img{height:34px}}
+/* menu open: the white logo stays in the top-left corner (on the dark background) instead of dropping to the bottom-right */
+html.menu-open .logo{transform:none}
+
+/* ===== Menu open (desktop): the left side turns white, up to the edge of the tilted page, and the logo shows large there. ===== */
+@media(min-width:900px){
+  /* the white left side is a panel that slides in over the black, after the page has started to fall away, and slides back out on close.
+     Its slanted right edge is the tilted page edge extended upward (14deg), so the page merges into it. */
+  .overlay::before{content:"";position:absolute;inset:0;z-index:-1;background:#fff;clip-path:polygon(0 0,calc(49.04vw + 25.7vh) 0,calc(49.04vw + .77vh) 100%,0 100%);transform:translateX(-100%);transition:transform .45s cubic-bezier(.6,0,.4,1);pointer-events:none}
+  html.menu-open .overlay::before{transform:none;transition:transform .95s cubic-bezier(.16,1,.3,1) .4s}
+  html.menu-open .logo-dark{display:block}
+  html.menu-open .logo-light{display:none}
+  html.menu-open .logo{transform:translate(calc(6vw - var(--pad)),calc(52vh - 20px)) scale(6)}
+}
+@media(min-width:900px) and (max-height:620px){
+  html.menu-open .logo{transform:translate(calc(6vw - var(--pad)),calc(46vh - 20px)) scale(4.2)}
+}
+
+/* contact: email alternative under the form */
+.alt-contact{margin-top:26px;color:#9a9a9a;font-size:15px}
+.alt-contact a{color:#fff;border-bottom:1px solid #555;transition:color .2s,border-color .2s}
+.alt-contact a:hover{color:var(--accent);border-color:var(--accent)}
+.form-error{margin-top:18px;color:#ff7b5c;font-weight:600;font-size:15px}
+.madlib .btn:disabled{opacity:.7;cursor:default}

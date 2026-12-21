@@ -28,6 +28,7 @@ function setMenu(open) {
 menuBtn.addEventListener('click', () => setMenu(!overlay.classList.contains('open')));
 // choosing a link: the page swings back first, then scrolls to the section
 overlay.querySelectorAll('a').forEach(a => a.addEventListener('click', e => {
+  if (!a.getAttribute('href').startsWith('#')) return; // links to other pages just navigate
   e.preventDefault();
   const target = document.querySelector(a.getAttribute('href'));
   setMenu(false);
@@ -42,6 +43,16 @@ pageEl.addEventListener('click', e => {
   if (overlay.classList.contains('open')) { e.preventDefault(); e.stopPropagation(); setMenu(false); }
 }, true);
 document.addEventListener('keydown', e => e.key === 'Escape' && setMenu(false));
+
+// Hover reveal: the role letters spread across the name; a circle around the cursor swaps the name for the role
+function revealRole(h) {
+  const skill = h.querySelector('.skill');
+  if (!skill) return;
+  'Agentic AI Developer'.split('').forEach(ch => { const s = document.createElement('span'); s.textContent = ch === ' ' ? '\u00A0' : ch; skill.appendChild(s); });
+  h.addEventListener('mousemove', e => { const r = h.getBoundingClientRect(); h.style.setProperty('--x', (e.clientX - r.left) + 'px'); h.style.setProperty('--y', (e.clientY - r.top) + 'px'); });
+  h.addEventListener('mouseenter', () => h.classList.add('active'));
+  h.addEventListener('mouseleave', () => h.classList.remove('active'));
+}
 
 // ---------- Hero wordmark: letters rise in ----------
 (function () {
@@ -60,6 +71,8 @@ document.addEventListener('keydown', e => e.key === 'Escape' && setMenu(false));
     node.parentNode.replaceChild(frag, node);
   });
   h.setAttribute('aria-label', 'Abubaker Maqsood');
+
+  revealRole(h);
 })();
 
 // ---------- Headings: word-by-word reveal ----------
@@ -91,14 +104,16 @@ document.querySelectorAll('.intro h2, .sec-head:not(.price-head) h2, .team h2, .
 // ---------- Footer wordmark: letters rise when it scrolls into view ----------
 (function () {
   const el = document.querySelector('.foot-word');
+  const base = el.querySelector('.base') || el;
   const frag = document.createDocumentFragment();
-  [...el.textContent].forEach((c, i) => {
+  [...base.textContent].forEach((c, i) => {
     const w = document.createElement('span'); w.className = 'ch-wrap';
     const s = document.createElement('span'); s.className = 'ch'; s.style.setProperty('--i', i); s.textContent = c === ' ' ? '\u00A0' : c;
     w.appendChild(s); frag.appendChild(w);
   });
-  el.textContent = ''; el.appendChild(frag);
+  base.textContent = ''; base.appendChild(frag);
   el.setAttribute('aria-label', 'Abubaker Maqsood');
+  revealRole(el);
 })();
 
 // ---------- Numbers: pinned section, the big digit rolls to the next value as you scroll ----------
@@ -233,13 +248,6 @@ document.querySelectorAll('#toggle button').forEach(btn => btn.addEventListener(
   const key = btn.dataset.mode === 'yearly' ? 'y' : 'm';
   document.querySelectorAll('.price span').forEach(s => s.textContent = s.dataset[key]);
 }));
-
-// ---------- Contact form (demo: no backend) ----------
-document.getElementById('form').addEventListener('submit', e => {
-  e.preventDefault();
-  document.getElementById('thanks').hidden = false;
-  e.target.querySelectorAll('input,select').forEach(f => f.disabled = true);
-});
 
 if (!reduce) {
   // ---------- Marquee: auto-scroll that reacts to scroll velocity ----------
@@ -594,9 +602,9 @@ if (!reduce && fine) {
   });
   document.addEventListener('click', e => { if (!e.target.closest || !e.target.closest('.dd')) allDropdowns.forEach(d => d.close()); });
 
-  // a small celebration when "Get in Touch" is clicked (visual only: nothing is sent anywhere)
+  // a small celebration once the message has been sent
   const goBtn = form.querySelector('.btn');
-  goBtn.addEventListener('click', () => {
+  function burst() {
     if (reduce) return;
     const r = goBtn.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
     const colors = ['#ff7a00', '#ffd84a', '#ffffff', '#ffb347', '#9c9c9c'];
@@ -615,5 +623,45 @@ if (!reduce && fine) {
       a.onfinish = () => p.remove();
     }
     goBtn.animate([{ transform: 'scale(1)' }, { transform: 'scale(.94)' }, { transform: 'scale(1.06)' }, { transform: 'scale(1)' }], { duration: 450, easing: 'ease-out' });
+  }
+
+  // ---------- Sending: the message goes to my inbox through Formspree (the visitor's email becomes the reply-to) ----------
+  const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mqpbygkv'; // form endpoint from formspree.io (it is meant to be public)
+  const thanks = document.getElementById('thanks'), errBox = document.getElementById('formError');
+  const showError = msg => { errBox.textContent = msg; errBox.hidden = false; };
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    errBox.hidden = true;
+    const bad = [...form.elements].find(el => el.willValidate && !el.checkValidity());
+    if (bad) {
+      if (bad.tagName === 'SELECT') { showError('Please choose a budget and a timeframe.'); bad.parentNode.querySelector('.dd-btn')?.focus(); }
+      else bad.reportValidity();
+      return;
+    }
+    if (FORMSPREE_ENDPOINT.includes('[[')) { showError('The form is not connected yet. Please email me instead.'); return; }
+    const v = n => form.elements[n].value.trim();
+    const label = goBtn.textContent;
+    goBtn.disabled = true; goBtn.textContent = 'Sending…';
+    try {
+      const res = await fetch(FORMSPREE_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          _subject: 'New project inquiry from ' + v('name'),
+          _gotcha: form.elements._gotcha.value,
+          name: v('name'), email: v('email'), company: v('company'), budget: form.elements.budget.value, timeframe: form.elements.time.value,
+          message: v('goal') + '\n\nCompany: ' + v('company') + '\nBudget: ' + form.elements.budget.value + '\nTimeframe: ' + form.elements.time.value
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error((data.errors && data.errors[0] && data.errors[0].message) || 'Request failed');
+      thanks.hidden = false;
+      form.querySelectorAll('input,select').forEach(f => f.disabled = true);
+      goBtn.textContent = 'Sent';
+      burst();
+    } catch (err) {
+      goBtn.disabled = false; goBtn.textContent = label;
+      showError('Sorry, the message could not be sent. Please try again or email me directly.');
+    }
   });
 })();

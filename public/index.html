@@ -4,9 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Abubaker Maqsood — Agentic AI Developer | Automation &amp; ERP Engineer</title>
+<link rel="icon" type="image/png" sizes="128x128" href="assets/images/favicon-dark.png">
+<link rel="icon" type="image/png" sizes="128x128" href="assets/images/favicon-dark.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="128x128" href="assets/images/favicon-light.png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="assets/images/favicon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/how-i-work.css">
 <link rel="stylesheet" href="assets/css/workflow.css">
@@ -17,13 +21,14 @@
 
 <!-- CONTENT: Header -->
 <header class="nav">
-  <a href="#top" class="logo">Abubaker Maqsood</a>
+  <a href="#top" class="logo" aria-label="Abubaker Maqsood"><img class="logo-img logo-dark" src="assets/images/logo-dark.svg" alt="" width="123" height="99"><img class="logo-img logo-light" src="assets/images/logo-light.svg" alt="" width="123" height="99" aria-hidden="true"></a>
   <button class="menu-btn" id="menuBtn" aria-expanded="false">Menu</button>
 </header>
 <nav class="overlay" id="overlay">
   <a href="#services">Services</a>
   <a href="#numbers">Numbers</a>
   <a href="#team">About</a>
+  <a href="story.html">Story</a>
   <a href="#process">Process</a>
   <a href="#pricing">Pricing</a>
   <a href="#faq">FAQ</a>
@@ -50,7 +55,7 @@
       </div></div>
     </div>
     <!-- CONTENT: Hero wordmark and year -->
-    <h1 class="wordmark">Abubaker <span class="sur">Maqsood</span></h1>
+    <h1 class="wordmark" id="name"><span class="base">Abubaker <span class="sur">Maqsood</span></span><span class="skill" aria-hidden="true"></span></h1>
     <span class="years">© 2026</span>
   </section>
 
@@ -144,6 +149,7 @@
           <div class="team-actions">
             <a href="#contact" class="btn">Start a Project</a>
             <a href="#numbers" class="team-link">See selected work</a>
+            <a href="story.html" class="team-link">Read my story</a>
           </div>
         </div>
         <figure class="team-figure">
@@ -324,7 +330,9 @@
         and I’d like to start
         <select name="time" required><option value="" disabled selected>choose a timeframe</option><option>As soon as possible</option><option>Within 2 weeks</option><option>This month</option><option>Just exploring</option></select>.
         You can contact me at <input type="email" name="email" placeholder="email address" required>. Looking forward to your reply!</p>
-      <button class="btn" type="button">Get in Touch</button>
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+      <button class="btn" type="submit">Get in Touch</button>
+      <p class="form-error" id="formError" role="alert" hidden></p>
       <p class="thanks" id="thanks" hidden>Thank you — I’ll be in touch within two working days.</p>
     </form>
   </section>
@@ -348,11 +356,11 @@
   </div>
   <!-- CONTENT: Footer links -->
   <div class="foot-links">
-    <div><h4>Social</h4><a href="#" data-todo="[[LINKEDIN_URL]]">LinkedIn</a><a href="#" data-todo="[[GITHUB_URL]]">GitHub</a><a href="#" data-todo="[[FIVERR_URL]]">Fiverr</a><a href="#" data-todo="[[UPWORK_URL]]">Upwork</a></div>
+    <div><h4>Social</h4><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=abubakermaqsood.dev@gmail.com&amp;su=Project%20inquiry" target="_blank" rel="noopener noreferrer">Email</a><a href="https://www.linkedin.com/in/abubaker-agentic/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/Abubaker-Autonomix" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.fiverr.com/abubaker5431" target="_blank" rel="noopener noreferrer">Fiverr</a><a href="https://www.upwork.com/freelancers/~017c871e4793213e63" target="_blank" rel="noopener noreferrer">Upwork</a></div>
     <div><h4>Legal</h4><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div>
   </div>
   <!-- CONTENT: Footer wordmark and copyright -->
-  <div class="foot-word">Abubaker Maqsood</div>
+  <div class="foot-word"><span class="base">Abubaker Maqsood</span><span class="skill" aria-hidden="true"></span></div>
   <p class="copy">© 2026 Abubaker Maqsood. All rights reserved.</p>
 </footer>
 </div>
