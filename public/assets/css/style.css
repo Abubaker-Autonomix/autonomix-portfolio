@@ -85,8 +85,8 @@ html.menu-open .nav{background:transparent;color:#fff;-webkit-backdrop-filter:no
 .cursor.big{width:72px;height:72px;margin:-36px 0 0 -36px}
 .has-cursor,.has-cursor a,.has-cursor button,.has-cursor summary,.has-cursor select{cursor:none}
 .mag{will-change:translate}
-.wordmark{font-weight:900;letter-spacing:-.07em;line-height:.8;font-size:clamp(40px,17vw,380px);padding-bottom:3vw;position:relative;z-index:3}
-.wordmark sup{font-size:.35em;vertical-align:top;position:relative;top:.1em}
+.wordmark{font-weight:900;letter-spacing:-.06em;line-height:.8;white-space:nowrap;font-size:clamp(30px,10.2vw,250px);padding-bottom:3vw;position:relative;z-index:3}
+.wordmark .sur{color:var(--accent);font-weight:900}
 .years{position:absolute;right:var(--pad);bottom:3vw;font-weight:700;font-size:clamp(16px,2vw,28px);letter-spacing:-.02em}
 
 /* intro */
@@ -247,7 +247,7 @@ details[open]::details-content{block-size:auto}
 .foot-links h4{font-size:12px;text-transform:uppercase;color:#777;margin-bottom:12px;letter-spacing:.06em}
 .foot-links a{display:block;padding:3px 0;transition:color .2s}
 .foot-links a:hover{color:var(--accent)}
-.foot-word{font-size:clamp(40px,15.8vw,420px);font-weight:900;letter-spacing:-.07em;line-height:.8;margin-bottom:20px}
+.foot-word{font-size:clamp(28px,9.8vw,260px);white-space:nowrap;font-weight:900;letter-spacing:-.06em;line-height:.8;margin-bottom:20px}
 .copy{color:#777;font-size:13px}
 
 /* reveal */

@@ -1,6 +1,6 @@
-# Autonomix® — Portfolio Website
+# Abubaker Maqsood — Portfolio Website
 
-A single-page portfolio for Autonomix® (Abubaker, Agentic AI Developer & LLM Engineer)
+A single-page personal portfolio for Abubaker Maqsood (Agentic AI Developer | Automation & ERP Engineer)
 with scroll-driven motion: letter and word reveals,
 rolling-digit counters, a velocity-reactive marquee, parallax, magnetic buttons
 and a custom cursor. Plain HTML, CSS and JavaScript — no build step.

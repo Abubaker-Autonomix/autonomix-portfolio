@@ -1,7 +1,7 @@
 {
-  "name": "autonomix-portfolio",
+  "name": "abubaker-maqsood-portfolio",
   "version": "1.0.0",
-  "description": "Autonomix® — AI engineering portfolio website (static, no build step)",
+  "description": "Abubaker Maqsood — personal engineering portfolio website (static, no build step)",
   "private": true,
   "main": "server.js",
   "scripts": {

@@ -46,14 +46,20 @@ document.addEventListener('keydown', e => e.key === 'Escape' && setMenu(false));
 // ---------- Hero wordmark: letters rise in ----------
 (function () {
   const h = document.querySelector('.wordmark');
-  const node = h.firstChild; // "Halden"
-  const frag = document.createDocumentFragment();
-  [...node.textContent].forEach((c, i) => {
-    const w = document.createElement('span'); w.className = 'ch-wrap';
-    const s = document.createElement('span'); s.className = 'ch'; s.style.setProperty('--i', i); s.textContent = c;
-    w.appendChild(s); frag.appendChild(w);
+  let i = 0; // letters in the first name and the surname (.sur) all rise in one sequence
+  const texts = [];
+  const tw = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
+  while (tw.nextNode()) texts.push(tw.currentNode);
+  texts.forEach(node => {
+    const frag = document.createDocumentFragment();
+    [...node.textContent].forEach(c => {
+      const w = document.createElement('span'); w.className = 'ch-wrap';
+      const s = document.createElement('span'); s.className = 'ch'; s.style.setProperty('--i', i++); s.textContent = c === ' ' ? '\u00A0' : c;
+      w.appendChild(s); frag.appendChild(w);
+    });
+    node.parentNode.replaceChild(frag, node);
   });
-  h.replaceChild(frag, node);
+  h.setAttribute('aria-label', 'Abubaker Maqsood');
 })();
 
 // ---------- Headings: word-by-word reveal ----------
@@ -88,11 +94,11 @@ document.querySelectorAll('.intro h2, .sec-head:not(.price-head) h2, .team h2, .
   const frag = document.createDocumentFragment();
   [...el.textContent].forEach((c, i) => {
     const w = document.createElement('span'); w.className = 'ch-wrap';
-    const s = document.createElement('span'); s.className = 'ch'; s.style.setProperty('--i', i); s.textContent = c;
+    const s = document.createElement('span'); s.className = 'ch'; s.style.setProperty('--i', i); s.textContent = c === ' ' ? '\u00A0' : c;
     w.appendChild(s); frag.appendChild(w);
   });
   el.textContent = ''; el.appendChild(frag);
-  el.setAttribute('aria-label', 'Autonomix®');
+  el.setAttribute('aria-label', 'Abubaker Maqsood');
 })();
 
 // ---------- Numbers: pinned section, the big digit rolls to the next value as you scroll ----------
