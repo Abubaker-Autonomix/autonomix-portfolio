@@ -488,3 +488,16 @@ html.menu-open .nav::before{display:none}
   .news button{min-height:44px}
   .foot-links a{display:flex;align-items:center;min-height:44px}
 }
+
+/* ===== Header logo burst: a 12-point starburst in the accent colour behind the "A" of the logo (moved by logo-burst.js).
+   .logo-mark only wraps the logo images; the burst is out of the flow, so the header and the logo keep their size and place. ===== */
+.logo-mark{position:relative;display:block;line-height:0}
+.logo-burst{position:absolute;z-index:-1;pointer-events:none;will-change:transform;
+  /* centred on the A (about 31% across, 46% down the logo), 2.1x the height of the A */
+  left:-22.2%;top:-26.2%;width:105.6%;height:144.5%}
+.logo-burst svg{display:block;width:100%;height:100%;overflow:visible}
+.logo-burst polygon{fill:var(--accent);stroke:var(--accent);stroke-width:1.5;stroke-linejoin:round}
+html.menu-open .logo-burst{display:none}
+
+/* header stays in view while scrolling down (it used to slide away) */
+.nav.hide{transform:none}
