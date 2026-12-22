@@ -20,7 +20,11 @@ Open http://localhost:3000 (set the `PORT` environment variable to change it).
 ```
 AB-portfolio/
 ├── public/                 # Everything served to the browser
-│   ├── index.html
+│   ├── index.html          # Homepage
+│   ├── work.html, services.html, about.html, contact.html   # Menu pages
+│   │                       # (about.html includes the story, contact.html the FAQ)
+│   ├── appointment-agent.html  # Project page
+│   ├── story.html          # Only forwards old links to about.html#story
 │   └── assets/
 │       ├── css/style.css   # Styles
 │       ├── js/main.js      # Animations and interactions
@@ -34,16 +38,14 @@ AB-portfolio/
 
 ## Customising
 
-- **Name and copy:** edit `public/index.html`.
+- **Name and copy:** edit `public/index.html`. Work, services, about and
+  contact also have their own page, so change shared text in both files.
 - **Colors and spacing:** CSS variables at the top of `assets/css/style.css`.
 - **Images:** hero cards and the About portrait are CSS gradients; replace them
   with `<img>` tags or `background-image` rules using files in `assets/images/`.
-- **Placeholders:** copy that is not final is marked with `[[TOKENS]]` (prices, review,
-  links, timelines, note date). Links to fill in carry a `data-todo` attribute.
-- **Hidden section:** the client reflections section has the `hidden` attribute until a
-  real review exists.
-- **Contact form and newsletter:** front-end only for now; connect them to a form
-  service or backend.
+- **Placeholders:** copy that is not final is marked with `[[TOKENS]]`. Sections on services.html
+  tagged `pf-sample` hold sample data; replace it before publishing.
+- **Contact form and newsletter:** both arrive by email through Formspree (endpoint in `main.js`).
 
 ## Notes
 

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work — Abubaker Maqsood</title>
+<meta name="description" content="Projects by Abubaker Maqsood: Appointment Agent, OpsBridge, TransportMS and more, with the technology behind them.">
+<link rel="icon" type="image/png" sizes="128x128" href="assets/images/favicon-dark.png">
+<link rel="apple-touch-icon" href="assets/images/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/page.css">
+</head>
+<body>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<header class="nav">
+  <a href="index.html" class="logo" aria-label="Abubaker Maqsood — home"><span class="logo-mark"><span class="logo-burst" aria-hidden="true"><svg viewBox="0 0 100 100" focusable="false"><polygon points="50.0,1.0 55.9,19.7 70.4,10.0 71.7,28.1 90.5,24.4 83.0,39.4 98.0,50.0 83.0,60.6 90.5,75.6 71.7,71.7 70.4,90.0 55.9,80.3 50.0,99.0 44.1,80.3 29.6,90.0 28.3,71.7 9.5,75.6 17.0,60.6 2.0,50.0 17.0,39.4 9.5,24.4 28.3,28.1 29.6,10.0 44.1,19.7"/></svg></span><img class="logo-img logo-dark" src="assets/images/logo-dark.svg" alt="" width="320" height="234"><img class="logo-img logo-light" src="assets/images/logo-light.svg" alt="" width="320" height="234" aria-hidden="true"></span></a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false">Menu</button>
+</header>
+<nav class="overlay" id="overlay">
+  <a href="index.html">Home</a>
+  <a href="work.html" aria-current="page">Work</a>
+  <a href="services.html">Services</a>
+  <a href="about.html">About me</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<div class="page" id="page">
+<main id="top">
+  <section class="pg-head">
+    <h1 class="pg-title">Work</h1>
+    <p class="pg-lead">AI agents and business software I have built.</p>
+  </section>
+  <!-- CONTENT: Projects. To link a row to its own page, change <div class="wk-row"> to <a href="..." class="wk-row"> -->
+  <section id="work" class="work">
+    <div class="wk-list">
+      <a href="appointment-agent.html" class="wk-row reveal">
+        <div><p class="wk-tag">Voice &amp; booking</p><h2>Appointment Agent</h2></div>
+        <div><p>A voice agent that listens to a request, works out who wants what and when, and books the time if it is free.</p><p class="wk-tech">Python, FastAPI, Whisper, ElevenLabs</p><span class="wk-more">See how it works</span></div>
+      </a>
+      <div class="wk-row reveal">
+        <div><p class="wk-tag">E-commerce operations</p><h2>OpsBridge</h2></div>
+        <div><p>An operations hub for e-commerce teams: support tickets, shift tracking, supplier requests and client approvals, with each role seeing only its own data.</p><p class="wk-tech">Node.js, Express, SQLite</p></div>
+      </div>
+      <div class="wk-row reveal">
+        <div><p class="wk-tag">Transport &amp; logistics</p><h2>TransportMS</h2></div>
+        <div><p>Management software for goods transport companies in Pakistan: bookings, loading challans, vehicles, drivers, ledgers and payments, in English and Urdu.</p><p class="wk-tech">Laravel, PHP, MySQL, Vue</p></div>
+      </div>
+      <div class="wk-row reveal">
+        <div><p class="wk-tag">Support AI</p><h2>Customer Support Agent</h2></div>
+        <div><p>A support assistant that answers customer questions at any hour.</p></div>
+      </div>
+      <div class="wk-row reveal">
+        <div><p class="wk-tag">AI project</p><h2>FDA</h2></div>
+        <div><!-- CONTENT: FDA_DESCRIPTION still needed: one line on what this project does --></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="awards">
+    <p class="label">TECHNOLOGY STACK</p>
+    <h2>The Technology Behind What I Build.</h2>
+    <p>I work across modern AI frameworks, development technologies, automation platforms, and infrastructure to engineer intelligent applications and reliable software systems. My approach combines the right tools, architectures, and integrations to turn complex requirements into scalable solutions.</p>
+    <ul>
+      <li><span>01 — AI &amp; LLMs</span><span>OpenAI, Anthropic Claude, Google Gemini, Grok</span><b>Core</b></li>
+      <li><span>02 — Agentic AI &amp; Frameworks</span><span>LangChain, LangGraph, LlamaIndex, Model Context Protocol (MCP)</span><b>Core</b></li>
+      <li><span>03 — Automation &amp; Integration</span><span>n8n, REST APIs, Webhooks, Voiceflow, Vapi</span><b>Core</b></li>
+      <li><span>04 — Development &amp; Backend</span><span>Python, FastAPI, JavaScript, TypeScript, React, Next.js</span><b>Core</b></li>
+      <li><span>05 — Databases &amp; Infrastructure</span><span>PostgreSQL, MySQL, Neon, Docker, Git &amp; GitHub</span><b>Core</b></li>
+    </ul>
+  </section>
+
+  <a class="pg-next" href="services.html"><span>Next<b>Services</b></span><i aria-hidden="true">→</i></a>
+</main>
+
+<footer class="footer">
+  <div class="foot-top">
+    <!-- CONTENT: Footer newsletter (each sign-up arrives by email through Formspree) -->
+    <p>Occasional notes on building AI agents that work in production. No spam.</p>
+    <div class="news-wrap">
+      <form class="news" id="news" action="https://formspree.io/f/mqpbygkv" method="POST"><input type="email" name="email" placeholder="Email address" aria-label="Email address" autocomplete="email" required><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="news-trap"><button type="submit">Subscribe</button></form>
+      <p class="news-msg" id="newsMsg" role="status"></p>
+    </div>
+  </div>
+  <!-- CONTENT: Footer links -->
+  <div class="foot-links">
+    <div><h4>Social</h4><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=abubakermaqsood.dev@gmail.com&amp;su=Project%20inquiry" target="_blank" rel="noopener noreferrer">Email</a><a href="https://www.linkedin.com/in/abubaker-agentic/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/Abubaker-Autonomix" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.fiverr.com/abubaker5431" target="_blank" rel="noopener noreferrer">Fiverr</a><a href="https://www.upwork.com/freelancers/~017c871e4793213e63" target="_blank" rel="noopener noreferrer">Upwork</a></div>
+    <div><h4>Legal</h4><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></div>
+  </div>
+  <!-- CONTENT: Footer wordmark and copyright -->
+  <div class="foot-word"><span class="base">Abubaker Maqsood</span><span class="skill" aria-hidden="true"></span></div>
+  <p class="copy">© 2026 Abubaker Maqsood. All rights reserved.</p>
+</footer>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/logo-burst.js" defer></script>
+</body>
+</html>

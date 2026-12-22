@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appointment Agent — Abubaker Maqsood</title>
+<meta name="description" content="How the Appointment Agent by Abubaker Maqsood turns a spoken request into a booking: the steps, the checks and the tech behind it.">
+<link rel="icon" type="image/png" sizes="128x128" href="assets/images/favicon-dark.png">
+<link rel="apple-touch-icon" href="assets/images/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/page.css">
+<link rel="stylesheet" href="assets/css/project.css">
+</head>
+<body>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<header class="nav">
+  <a href="index.html" class="logo" aria-label="Abubaker Maqsood — home"><span class="logo-mark"><span class="logo-burst" aria-hidden="true"><svg viewBox="0 0 100 100" focusable="false"><polygon points="50.0,1.0 55.9,19.7 70.4,10.0 71.7,28.1 90.5,24.4 83.0,39.4 98.0,50.0 83.0,60.6 90.5,75.6 71.7,71.7 70.4,90.0 55.9,80.3 50.0,99.0 44.1,80.3 29.6,90.0 28.3,71.7 9.5,75.6 17.0,60.6 2.0,50.0 17.0,39.4 9.5,24.4 28.3,28.1 29.6,10.0 44.1,19.7"/></svg></span><img class="logo-img logo-dark" src="assets/images/logo-dark.svg" alt="" width="320" height="234"><img class="logo-img logo-light" src="assets/images/logo-light.svg" alt="" width="320" height="234" aria-hidden="true"></span></a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false">Menu</button>
+</header>
+<nav class="overlay" id="overlay">
+  <a href="index.html">Home</a>
+  <a href="work.html" aria-current="true">Work</a>
+  <a href="services.html">Services</a>
+  <a href="about.html">About me</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<div class="page" id="page">
+<main id="top">
+  <!-- CONTENT: Appointment Agent. Every step below is taken from main.py in voiceiq-backend; keep it that way. -->
+  <section class="pg-head pj-head">
+    <h1 class="pg-title">Appointment Agent</h1>
+    <p class="pg-lead">A voice agent that listens to a request, works out who wants what and when, and books the time if it is free.</p>
+    <a href="contact.html" class="btn">Request a demo</a>
+  </section>
+
+  <section class="pj-sec" id="problem">
+    <h2>The problem</h2>
+    <div class="pj-copy reveal">
+      <p>Businesses get calls, questions and new leads all day, and someone has to answer each one. I build AI systems to take on that work.</p>
+      <p>This one is a demo, not a client project. It covers two parts of the job: answering common questions and booking appointments.</p>
+    </div>
+  </section>
+
+  <section class="pj-sec" id="built">
+    <h2>What I built</h2>
+    <div class="pj-copy reveal">
+      <p>I built the backend that turns a voice recording into a booking. You say something like “book a meeting tomorrow at 2 PM”, and it answers out loud with the result.</p>
+      <p>It also answers common questions by voice. It looks for the closest matches in a saved list of questions and is told to reply using only those answers.</p>
+    </div>
+  </section>
+
+  <section class="pj-sec alt" id="how">
+    <div>
+      <h2>How it works</h2>
+      <p class="pj-note">What happens to one booking request, from start to finish.</p>
+    </div>
+    <ol class="pj-flow">
+      <li class="reveal"><h3>You speak</h3><p>The agent receives your request as an audio recording.</p></li>
+      <li class="reveal"><h3>Speech becomes text</h3><p>Whisper writes down what you said.</p></li>
+      <li class="reveal"><h3>The details are picked out</h3><p>A language model finds the name, purpose, date and time, and marks how sure it is.</p><p class="pj-else">Not sure? Nothing is booked. It asks you to say the date and time again.</p></li>
+      <li class="reveal"><h3>The time is checked</h3><p>It must start between 9 AM and 6 PM, with no other booking at the same time.</p><p class="pj-else">Closed or taken? It tells you so and does not book.</p></li>
+      <li class="reveal"><h3>The booking is saved</h3><p>The appointment goes into the database, and a one-hour calendar event is created as an .ics file.</p></li>
+      <li class="reveal"><h3>You hear the answer</h3><p>The reply is turned into speech, with the name, date and time read back to you.</p></li>
+    </ol>
+  </section>
+
+  <section class="pj-sec" id="tech">
+    <h2>Tech used</h2>
+    <dl class="pj-tech reveal">
+      <div><dt>Python and FastAPI</dt><dd>The backend and its API</dd></div>
+      <div><dt>Whisper on Groq</dt><dd>Speech to text</dd></div>
+      <div><dt>Llama 3.3 70B on Groq</dt><dd>Picks out booking details and writes answers</dd></div>
+      <div><dt>ElevenLabs</dt><dd>Text to speech</dd></div>
+      <div><dt>ChromaDB</dt><dd>Finds the closest saved questions</dd></div>
+      <div><dt>SQLite</dt><dd>Stores the appointments</dd></div>
+    </dl>
+  </section>
+
+  <section class="pj-cta">
+    <h2>Want to see it book an appointment?</h2>
+    <p>Tell me how your bookings work today and I’ll show you the agent.</p>
+    <a href="contact.html" class="btn">Request a demo</a>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="foot-top">
+    <!-- CONTENT: Footer newsletter (each sign-up arrives by email through Formspree) -->
+    <p>Occasional notes on building AI agents that work in production. No spam.</p>
+    <div class="news-wrap">
+      <form class="news" id="news" action="https://formspree.io/f/mqpbygkv" method="POST"><input type="email" name="email" placeholder="Email address" aria-label="Email address" autocomplete="email" required><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="news-trap"><button type="submit">Subscribe</button></form>
+      <p class="news-msg" id="newsMsg" role="status"></p>
+    </div>
+  </div>
+  <!-- CONTENT: Footer links -->
+  <div class="foot-links">
+    <div><h4>Social</h4><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=abubakermaqsood.dev@gmail.com&amp;su=Project%20inquiry" target="_blank" rel="noopener noreferrer">Email</a><a href="https://www.linkedin.com/in/abubaker-agentic/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/Abubaker-Autonomix" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.fiverr.com/abubaker5431" target="_blank" rel="noopener noreferrer">Fiverr</a><a href="https://www.upwork.com/freelancers/~017c871e4793213e63" target="_blank" rel="noopener noreferrer">Upwork</a></div>
+    <div><h4>Legal</h4><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></div>
+  </div>
+  <!-- CONTENT: Footer wordmark and copyright -->
+  <div class="foot-word"><span class="base">Abubaker Maqsood</span><span class="skill" aria-hidden="true"></span></div>
+  <p class="copy">© 2026 Abubaker Maqsood. All rights reserved.</p>
+</footer>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/logo-burst.js" defer></script>
+</body>
+</html>

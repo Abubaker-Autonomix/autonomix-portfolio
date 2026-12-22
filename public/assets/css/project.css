@@ -1,0 +1,40 @@
+/* Project (case study) pages. Shared by every project page; load after style.css and page.css. */
+.pj-head .btn{margin-top:clamp(26px,3vw,40px)}
+.pj-sec{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px var(--pad);align-items:start;padding-top:clamp(56px,7vw,110px);padding-bottom:clamp(56px,7vw,110px)}
+.pj-sec+.pj-sec{border-top:1px solid #ddd}
+.pj-sec.alt{background:var(--grey);border-top:0}
+.pj-sec.alt+.pj-sec{border-top:0}
+.pj-sec h2{font-size:clamp(32px,4vw,60px)}
+.pj-copy{max-width:640px;font-size:clamp(17px,1.3vw,20px);color:#444;overflow-wrap:break-word}
+.pj-copy p+p{margin-top:1em}
+.pj-note{margin-top:18px;max-width:420px;color:#555}
+
+/* The flow: numbered steps joined by a line */
+.pj-flow{list-style:none;counter-reset:step}
+.pj-flow li{position:relative;counter-increment:step;padding:0 0 38px 72px}
+.pj-flow li:last-child{padding-bottom:0}
+.pj-flow li::before{content:counter(step);position:absolute;left:0;top:0;z-index:1;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;font-weight:600;font-size:15px}
+.pj-flow li:last-child::before{background:var(--accent);color:var(--ink)}
+.pj-flow li:not(:last-child)::after{content:"";position:absolute;left:21px;top:44px;bottom:0;width:2px;background:#cfcfcb}
+.pj-flow h3{font-size:clamp(19px,1.6vw,24px);font-weight:600;letter-spacing:-.02em;line-height:1.3;padding-top:8px}
+.pj-flow p{margin-top:6px;max-width:560px;color:#555}
+.pj-flow .pj-else{margin-top:12px;padding-left:14px;border-left:3px solid var(--accent);color:var(--ink)}
+
+/* Tech used: name on the left, its job on the right */
+.pj-tech{border-top:1px solid #ddd}
+.pj-tech div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:6px 24px;padding:18px 0;border-bottom:1px solid #ddd}
+.pj-tech dt{font-weight:600}
+.pj-tech dd{color:#555}
+
+/* Closing call to action */
+.pj-cta{background:var(--ink);color:#fff}
+.pj-cta h2{max-width:900px}
+.pj-cta p{margin-top:18px;max-width:520px;color:#bbb}
+.pj-cta .btn{margin-top:32px;background:var(--accent);color:var(--ink)}
+.pj-cta .btn:hover{background:#fff}
+
+@media(max-width:860px){
+  .pj-sec{grid-template-columns:minmax(0,1fr)}
+  .pj-flow li{padding-left:60px}
+  .pj-tech div{grid-template-columns:minmax(0,1fr)}
+}

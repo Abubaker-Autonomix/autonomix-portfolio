@@ -33,13 +33,10 @@
   <button class="menu-btn" id="menuBtn" aria-expanded="false">Menu</button>
 </header>
 <nav class="overlay" id="overlay">
-  <a href="#services">Services</a>
-  <a href="#numbers">Numbers</a>
-  <a href="#team">About</a>
-  <a href="story.html">Story</a>
-  <a href="#pricing">Pricing</a>
-  <a href="#faq">FAQ</a>
-  <a href="#contact">Contact</a>
+  <a href="work.html">Work</a>
+  <a href="services.html">Services</a>
+  <a href="about.html">About me</a>
+  <a href="contact.html">Contact</a>
 </nav>
 
 <div class="page" id="page">
@@ -55,7 +52,7 @@
         <div class="card c2" style="--i:1"><small>Agentic AI</small><b>Agentic Workflows</b></div>
         <div class="card c3" style="--i:2"><small>Voice &amp; Booking</small><b>Appointment Agent</b></div>
         <div class="card c4" style="--i:3"><small>AI Automation</small><b>Voice Scheduling</b></div>
-        <div class="card c5" style="--i:4"><small>24/7 Support AI</small><b>Customer Support Agent</b></div>
+        <div class="card c5" style="--i:4"><small>24/7 Support AI</small><b>Customer Support Agent<em>Runs while you sleep</em></b></div>
         <div class="card c6" style="--i:5"><small>Knowledge Base</small><b>Instant Answers</b></div>
         <div class="card c7" style="--i:6"><small>Live Project</small><b>TransportMS</b></div>
         <div class="card c8" style="--i:7"><small>Live Project</small><b>OpsBridge</b></div>
@@ -74,8 +71,8 @@
       <p>I build AI voice receptionists, document chatbots with cited answers, and lead follow-up automation for clinics and service businesses.</p>
     </div>
     <div class="team-actions">
-      <a href="#contact" class="btn">Get a demo</a>
-      <a href="#numbers" class="team-link">See selected work</a>
+      <a href="#contact" class="btn" data-goal="see a demo">Get a demo</a>
+      <a href="#work" class="team-link">See my work</a>
     </div>
   </section>
 
@@ -84,8 +81,8 @@
   <!-- CONTENT: Appointment Agent -->
   <section class="notes reveal">
     <p class="label">AI-POWERED AUTOMATION</p>
-    <div class="note"><time>AI APPOINTMENT AGENT</time><h3>Turn Every Inquiry Into a Confirmed Appointment.</h3><p class="note-hook">Hear it book an appointment before we talk scope.</p><p>Transform customer inquiries into confirmed bookings with an intelligent AI appointment agent. It handles conversations, checks availability, schedules appointments, and sends confirmations automatically — 24/7. Designed for clinics, consultancies, salons, agencies, and service-based businesses.</p>
-      <div class="team-actions"><a href="#contact" class="btn dark">Message DEMO</a></div>
+    <div class="note"><time>AI APPOINTMENT AGENT</time><h3>Turn Every Inquiry Into a Confirmed Appointment.</h3><p class="note-hook">See it book an appointment before we talk scope.</p><p>Transform customer inquiries into confirmed bookings with an intelligent AI appointment agent. It handles conversations, checks availability, schedules appointments, and sends confirmations automatically — 24/7. Designed for clinics, consultancies, salons, agencies, and service-based businesses.</p>
+      <div class="team-actions"><a href="#contact" class="btn dark" data-goal="see a demo of the Appointment Agent">Request a demo</a><a href="appointment-agent.html" class="team-link">See how it works</a></div>
       <p class="note-sub">Fixed-scope quote after a short demo on your data.</p></div>
   </section>
 
@@ -97,6 +94,29 @@
       <span>Intelligence in Action.</span><span>Systems in Motion.</span><span>Automation with Purpose.</span><span>Engineering Beyond Limits.</span>
     </div>
   </div>
+
+  <!-- WORK -->
+  <!-- CONTENT: Three projects; the full list is on work.html -->
+  <section id="work" class="work">
+    <div class="wk-head reveal">
+      <h2>Selected work.</h2>
+      <a href="work.html" class="team-link">See all work</a>
+    </div>
+    <div class="wk-list">
+      <a href="appointment-agent.html" class="wk-row reveal">
+        <div><p class="wk-tag">Voice &amp; booking</p><h3>Appointment Agent</h3></div>
+        <div><p>A voice agent that listens to a request, works out who wants what and when, and books the time if it is free.</p><p class="wk-tech">Python, FastAPI, Whisper, ElevenLabs</p><span class="wk-more">See how it works</span></div>
+      </a>
+      <div class="wk-row reveal">
+        <div><p class="wk-tag">E-commerce operations</p><h3>OpsBridge</h3></div>
+        <div><p>An operations hub for e-commerce teams: support tickets, shift tracking, supplier requests and client approvals, with each role seeing only its own data.</p><p class="wk-tech">Node.js, Express, SQLite</p></div>
+      </div>
+      <div class="wk-row reveal">
+        <div><p class="wk-tag">Transport &amp; logistics</p><h3>TransportMS</h3></div>
+        <div><p>Management software for goods transport companies in Pakistan: bookings, loading challans, vehicles, drivers, ledgers and payments, in English and Urdu.</p><p class="wk-tech">Laravel, PHP, MySQL, Vue</p></div>
+      </div>
+    </div>
+  </section>
 
   <!-- SERVICES -->
   <section id="services" class="services">
@@ -121,42 +141,6 @@
     </div>
   </section>
 
-  <!-- NUMBERS -->
-  <!-- CONFIRM: counts must stay true. Do not raise without real proof. -->
-  <!-- CONTENT: Stats counters -->
-  <!-- Pinned: the heading stays, the big number on the right changes as you scroll (values in data-values, same order as the items) -->
-  <section id="numbers" class="numbers" data-values="5,5,10+" data-images="assets/images/stat-1.png,assets/images/stat-2.png,assets/images/stat-3.png" data-size="cover,cover,auto 118%" data-pos="center,center,center 0%">
-    <div class="num-pin">
-      <div class="num-left">
-        <h2 class="num-title">Selected Work<br>In Numbers</h2>
-        <div class="num-items">
-          <div class="num-item on"><h3><span class="sr">5 </span>Selected Projects</h3><p>TransportMS, OpsBridge, Appointment Agent, FDA, and Customer Support Agent.</p></div>
-          <div class="num-item"><h3><span class="sr">5 </span>Core Services</h3><p>Agentic AI Development, AI Agents &amp; Voice Agents, Business Process Automation, ERP Development, and AI Integrations &amp; Custom Software. Each one built around real operational requirements, from first conversation to handover.</p></div>
-          <div class="num-item"><h3><span class="sr">10+ </span>Technologies &amp; Tools</h3><p>Working with modern technologies and platforms to build intelligent, connected software systems: Python &amp; FastAPI, JavaScript &amp; TypeScript, React &amp; Next.js, Node.js, n8n, LangChain &amp; LangGraph, OpenAI &amp; Claude APIs, PostgreSQL &amp; MySQL, and REST APIs &amp; Webhooks.</p></div>
-        </div>
-        <div class="num-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
-      </div>
-      <div class="num-right" aria-hidden="true">
-        <div class="big"><span class="digit"><span class="strip"></span></span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- AWARDS -->
-  <!-- CONTENT: Stack & Training list -->
-  <section class="awards">
-    <p class="label">TECHNOLOGY STACK</p>
-    <h2>The Technology Behind What I Build.</h2>
-    <p>I work across modern AI frameworks, development technologies, automation platforms, and infrastructure to engineer intelligent applications and reliable software systems. My approach combines the right tools, architectures, and integrations to turn complex requirements into scalable solutions.</p>
-    <ul>
-      <li><span>01 — AI &amp; LLMs</span><span>OpenAI, Anthropic Claude, Google Gemini, Grok</span><b>Core</b></li>
-      <li><span>02 — Agentic AI &amp; Frameworks</span><span>LangChain, LangGraph, LlamaIndex, Model Context Protocol (MCP)</span><b>Core</b></li>
-      <li><span>03 — Automation &amp; Integration</span><span>n8n, REST APIs, Webhooks, Voiceflow, Vapi</span><b>Core</b></li>
-      <li><span>04 — Development &amp; Backend</span><span>Python, FastAPI, JavaScript, TypeScript, React, Next.js</span><b>Core</b></li>
-      <li><span>05 — Databases &amp; Infrastructure</span><span>PostgreSQL, MySQL, Neon, Docker, Git &amp; GitHub</span><b>Core</b></li>
-    </ul>
-  </section>
-
   <!-- TEAM -->
   <section id="team" class="team">
     <div class="team-wrap">
@@ -168,8 +152,8 @@
           <p class="team-bio">My work spans agent orchestration, workflow automation, API and AI integrations, ERP systems, and full-stack development.</p>
           <div class="team-actions">
             <a href="#contact" class="btn">Start a Project</a>
-            <a href="#numbers" class="team-link">See selected work</a>
-            <a href="story.html" class="team-link">Read my story</a>
+            <a href="work.html" class="team-link">See my work</a>
+            <a href="about.html#story" class="team-link">Read my story</a>
           </div>
         </div>
         <figure class="team-figure">
@@ -208,46 +192,11 @@
     </div>
   </section>
 
-  <!-- TESTIMONIALS -->
-  <!-- HIDDEN until a real, permitted review exists. Remove the hidden attribute to show. -->
-  <!-- CONTENT: Client reflections -->
-  <section class="testi" hidden>
-    <p class="label">Client reflections</p>
-    <div class="slider" id="slider">
-      <blockquote class="active">“[[REVIEW_QUOTE]]”<cite>[[REVIEW_NAME]] — [[REVIEW_ROLE]]</cite></blockquote>
-      <blockquote>“[[REVIEW_QUOTE]]”<cite>[[REVIEW_NAME]] — [[REVIEW_ROLE]]</cite></blockquote>
-      <blockquote>“[[REVIEW_QUOTE]]”<cite>[[REVIEW_NAME]] — [[REVIEW_ROLE]]</cite></blockquote>
-    </div>
-    <div class="dots" id="dots"></div>
-  </section>
-
-  <!-- PRICING -->
-  <section id="pricing" class="pricing">
-    <div class="sec-head price-head">
-      <!-- CONTENT: Pricing tabs -->
-      <div class="toggle" id="toggle" role="tablist" aria-label="Pricing categories"><button class="on" type="button" role="tab" aria-selected="true" data-cat="0">AI Solutions</button><button type="button" role="tab" aria-selected="false" data-cat="1">Custom Software</button><button type="button" role="tab" aria-selected="false" data-cat="2">Organization Package or Enterprise</button></div>
-      <!-- CONTENT: Pricing heading (large, sits behind the 3D cards) -->
-      <h2 class="price-title">Pricing</h2>
-    </div>
-    <!-- CONTENT: Pricing cards (initial: AI Solutions) -->
-    <div class="plans">
-      <article class="plan reveal"><h3>Starter</h3><p>A focused chatbot for one job.</p>
-        <ul><li>Single-purpose AI chatbot (FAQ or support)</li><li>Trained on your content</li><li>Website or WhatsApp embed</li><li>Live in 1 to 2 weeks</li></ul>
-        <span class="price-label">AI Solution</span><div class="price"><small>Fixed-scope quote after a short demo on your data.</small></div><a href="#contact" class="btn dark">Start this</a></article>
-      <article class="plan featured reveal"><h3>Studio</h3><p>RAG or voice agent on your data.</p>
-        <ul><li>Document ingestion and vector search</li><li>Citation-backed answers or live voice</li><li>Tested on your real data</li><li>Live deployment and handover</li></ul>
-        <span class="price-label">AI Solution</span><div class="price"><small>Fixed-scope quote after a short demo on your data.</small></div><a href="#contact" class="btn">Start this</a></article>
-      <article class="plan reveal"><h3>Signature</h3><p>A complete AI system built around your business.</p>
-        <ul><li>Custom agentic AI systems</li><li>Multi-step agents that take actions</li><li>Human-in-the-loop controls</li><li>Deployment and training</li></ul>
-        <span class="price-label">AI Solution</span><div class="price"><small>Fixed-scope quote after a short demo on your data.</small></div><a href="#contact" class="btn dark">Start this</a></article>
-    </div>
-  </section>
-
   <!-- CONTACT -->
   <section id="contact" class="contact">
     <h2 class="label big-label">Let’s Talk!</h2>
     <form id="form" class="madlib">
-      <!-- CONTENT: Contact sentence (prototype: button does nothing, type="button") -->
+      <!-- CONTENT: Contact sentence (sent through Formspree; links with data-goal prefill the "I’d like to" field) -->
       <p>Hey Abubaker, my name is <input name="name" placeholder="name" required> and I’m writing from <input name="company" placeholder="company" required>. I’d like to <input name="goal" placeholder="describe your project" required>. The project is roughly
         <select name="budget" required><option value="" disabled selected>select a size</option><option>Small and focused</option><option>Mid-size system</option><option>Large or ongoing</option><option>Not sure yet</option></select>
         and I’d like to start
@@ -259,26 +208,16 @@
       <p class="thanks" id="thanks" hidden>Thank you — I’ll be in touch within two working days.</p>
     </form>
   </section>
-
-  <!-- FAQ -->
-  <section id="faq" class="faq">
-    <!-- CONTENT: FAQ -->
-    <p class="label">QUESTIONS, ANSWERED.</p>
-    <details open><summary>How do you start a new project?</summary><p>Every project begins with a short conversation, by call or WhatsApp, about the problem, the data you already have and what done looks like. Then I send a fixed-scope plan before any work starts.</p></details>
-    <details><summary>Can you help with strategy, not just code?</summary><p>Yes. Before building, I check whether AI is the right tool. If a simple automation does the job, I will say so.</p></details>
-    <details><summary>How long does a typical project take?</summary><p>A focused chatbot is typically live in 1 to 2 weeks. RAG, voice agents, and full systems depend on scope, so I give you a timeline in the fixed-scope plan before work starts.</p></details>
-    <details><summary>What if I don’t know exactly what I need?</summary><p>That is the most common starting point. I begin with a small proof of concept on your real data, so you can see what works before committing.</p></details>
-    <details><summary>What are the running costs?</summary><p>You pay the providers directly in your own accounts — phone number, per-minute voice usage, and model usage. No markup from me. I estimate your monthly cost from your volume before we start, so there are no surprises.</p></details>
-    <details><summary>Can I see it working before I commit?</summary><p>Yes. I start with a short demo on your real data — your services, your documents, or your call flow — so you can judge the answers before we talk scope.</p></details>
-    <details><summary>What happens after launch?</summary><p>Every build includes a support period for tuning answers and fixing issues. Scope stays fixed; support is generous.</p></details>
-  </section>
 </main>
 
 <footer class="footer">
   <div class="foot-top">
-    <!-- CONTENT: Footer newsletter (prototype: non-functional) -->
+    <!-- CONTENT: Footer newsletter (each sign-up arrives by email through Formspree) -->
     <p>Occasional notes on building AI agents that work in production. No spam.</p>
-    <form class="news" onsubmit="return false"><input type="email" placeholder="Email address"><button type="button">Subscribe</button></form>
+    <div class="news-wrap">
+      <form class="news" id="news" action="https://formspree.io/f/mqpbygkv" method="POST"><input type="email" name="email" placeholder="Email address" aria-label="Email address" autocomplete="email" required><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="news-trap"><button type="submit">Subscribe</button></form>
+      <p class="news-msg" id="newsMsg" role="status"></p>
+    </div>
   </div>
   <!-- CONTENT: Footer links -->
   <div class="foot-links">
