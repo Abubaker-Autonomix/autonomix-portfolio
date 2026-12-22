@@ -15,7 +15,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/how-i-work.css">
-<link rel="stylesheet" href="assets/css/workflow.css">
 <link rel="stylesheet" href="assets/css/about-flip.css">
 <link rel="stylesheet" href="assets/css/intro.css">
 </head>
@@ -40,7 +39,6 @@
   <a href="#numbers">Numbers</a>
   <a href="#team">About</a>
   <a href="story.html">Story</a>
-  <a href="#process">Process</a>
   <a href="#pricing">Pricing</a>
   <a href="#faq">FAQ</a>
   <a href="#contact">Contact</a>
@@ -51,7 +49,7 @@
   <!-- HERO -->
   <section class="hero">
     <!-- CONTENT: Hero intro -->
-    <p class="hero-intro">I’m <b>Abubaker Maqsood</b>, an independent engineer specializing in agentic AI, AI automation, ERP development, AI integrations, and full-stack software. I unify fragmented workflows, streamline operations, and engineer reliable systems that solve real operational problems.</p>
+    <p class="hero-intro">I’m <b>Abubaker Maqsood</b>, an engineer specializing in agentic AI, AI automation, ERP development, AI integrations, and full-stack software. I unify fragmented workflows, streamline operations, and engineer reliable systems that solve real operational problems.</p>
     <!-- CONTENT: Hero 3D carousel (the four live projects). Cards spin around a vertical axis; see .ring in style.css -->
     <div class="stack" aria-hidden="true">
       <div class="ring"><div class="spin">
@@ -72,11 +70,25 @@
   <!-- INTRO -->
   <section class="intro reveal">
     <!-- CONTENT: Hero headline -->
-    <h2>Building <em>Intelligent Systems.</em> Automating <em>Real Work.</em></h2>
+    <h2><em>AI systems</em> that answer calls, answer questions, and follow up <em>leads.</em></h2>
     <!-- CONTENT: Hero paragraphs -->
     <div class="cols">
-      <p>Agentic AI Developer and Automation &amp; ERP Engineer. I design agentic AI, voice agents, workflow automation, and ERP software, from autonomous, tool-using agents to scalable business systems that turn complex requirements into dependable technology.</p>
+      <p>I build AI voice receptionists, document chatbots with cited answers, and lead follow-up automation for clinics and service businesses.</p>
     </div>
+    <div class="team-actions">
+      <a href="#contact" class="btn">Get a demo</a>
+      <a href="#numbers" class="team-link">See selected work</a>
+    </div>
+  </section>
+
+  <!-- APPOINTMENT AGENT (moved up: it comes right after the hero) -->
+  <!-- FUTURE NOTES: Railway fastembed fix / Supabase to Neon move / WhatsApp sandbox limits / Approval-first agents -->
+  <!-- CONTENT: Appointment Agent -->
+  <section class="notes reveal">
+    <p class="label">AI-POWERED AUTOMATION</p>
+    <div class="note"><time>AI APPOINTMENT AGENT</time><h3>Turn Every Inquiry Into a Confirmed Appointment.</h3><p class="note-hook">Hear it book an appointment before we talk scope.</p><p>Transform customer inquiries into confirmed bookings with an intelligent AI appointment agent. It handles conversations, checks availability, schedules appointments, and sends confirmations automatically — 24/7. Designed for clinics, consultancies, salons, agencies, and service-based businesses.</p>
+      <div class="team-actions"><a href="#contact" class="btn dark">Message DEMO</a></div>
+      <p class="note-sub">Fixed-scope quote after a short demo on your data.</p></div>
   </section>
 
   <!-- MARQUEE -->
@@ -115,14 +127,14 @@
   <!-- CONFIRM: counts must stay true. Do not raise without real proof. -->
   <!-- CONTENT: Stats counters -->
   <!-- Pinned: the heading stays, the big number on the right changes as you scroll (values in data-values, same order as the items) -->
-  <section id="numbers" class="numbers" data-values="11+,5,10+" data-images="assets/images/stat-1.png,assets/images/stat-2.png,assets/images/stat-3.png" data-size="cover,cover,auto 118%" data-pos="center,center,center 0%">
+  <section id="numbers" class="numbers" data-values="5,5,10+" data-images="assets/images/stat-1.png,assets/images/stat-2.png,assets/images/stat-3.png" data-size="cover,cover,auto 118%" data-pos="center,center,center 0%">
     <div class="num-pin">
       <div class="num-left">
         <h2 class="num-title">Selected Work<br>In Numbers</h2>
         <div class="num-items">
-          <div class="num-item on"><h3><span class="sr">11+ </span>Live Projects</h3><p>Real-world software and AI solutions developed across business automation, intelligent agents, and custom applications. Featured Projects: TransportMS, OpsBridge, Appointment Agent, FDA, and Customer Support Agent — and other custom AI and software solutions.</p></div>
+          <div class="num-item on"><h3><span class="sr">5 </span>Selected Projects</h3><p>TransportMS, OpsBridge, Appointment Agent, FDA, and Customer Support Agent.</p></div>
           <div class="num-item"><h3><span class="sr">5 </span>Core Services</h3><p>Agentic AI Development, AI Agents &amp; Voice Agents, Business Process Automation, ERP Development, and AI Integrations &amp; Custom Software. Each one built around real operational requirements, from first conversation to handover.</p></div>
-          <div class="num-item"><h3><span class="sr">10+ </span>Technologies &amp; Tools</h3><p>Working with modern technologies and platforms to build intelligent, connected software systems: Python &amp; FastAPI, JavaScript &amp; TypeScript, React &amp; Next.js, Node.js, PHP &amp; Laravel, n8n, LangChain &amp; LangGraph, OpenAI &amp; Claude APIs, PostgreSQL &amp; MySQL, and REST APIs &amp; Webhooks.</p></div>
+          <div class="num-item"><h3><span class="sr">10+ </span>Technologies &amp; Tools</h3><p>Working with modern technologies and platforms to build intelligent, connected software systems: Python &amp; FastAPI, JavaScript &amp; TypeScript, React &amp; Next.js, Node.js, n8n, LangChain &amp; LangGraph, OpenAI &amp; Claude APIs, PostgreSQL &amp; MySQL, and REST APIs &amp; Webhooks.</p></div>
         </div>
         <div class="num-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
       </div>
@@ -141,9 +153,9 @@
     <ul>
       <li><span>01 — AI &amp; LLMs</span><span>OpenAI, Anthropic Claude, Google Gemini, Grok</span><b>Core</b></li>
       <li><span>02 — Agentic AI &amp; Frameworks</span><span>LangChain, LangGraph, LlamaIndex, Model Context Protocol (MCP)</span><b>Core</b></li>
-      <li><span>03 — Automation &amp; Integration</span><span>n8n, REST APIs, Webhooks, Voiceflow, ManyChat, Vapi</span><b>Core</b></li>
-      <li><span>04 — Development &amp; Backend</span><span>Python, FastAPI, JavaScript, TypeScript, React, Next.js, PHP, Laravel</span><b>Core</b></li>
-      <li><span>05 — Databases &amp; Infrastructure</span><span>PostgreSQL, MySQL, Neon, Hostinger, Docker, Git &amp; GitHub</span><b>Core</b></li>
+      <li><span>03 — Automation &amp; Integration</span><span>n8n, REST APIs, Webhooks, Voiceflow, Vapi</span><b>Core</b></li>
+      <li><span>04 — Development &amp; Backend</span><span>Python, FastAPI, JavaScript, TypeScript, React, Next.js</span><b>Core</b></li>
+      <li><span>05 — Databases &amp; Infrastructure</span><span>PostgreSQL, MySQL, Neon, Docker, Git &amp; GitHub</span><b>Core</b></li>
     </ul>
   </section>
 
@@ -154,8 +166,8 @@
         <div class="team-copy reveal">
           <p class="label">ABOUT ME</p>
           <h2>The Engineer Behind the Work.</h2>
-          <p class="team-lead">Agentic AI Developer | Automation &amp; ERP Engineer building intelligent systems, business automation, and custom software.</p>
-          <p class="team-bio">Independent engineer, currently an Agentic AI &amp; ERP Developer at Techosolution, integrating AI capabilities into live business operations. My work spans agent orchestration, workflow automation, API and AI integrations, ERP systems, and full-stack development. Since December 2026, I also teach Web Development with AI at the Madina Institute of Skill and Technology (MIST).</p>
+          <p class="team-lead">Agentic AI &amp; ERP Developer at Techosolution, building AI systems for service businesses.</p>
+          <p class="team-bio">My work spans agent orchestration, workflow automation, API and AI integrations, ERP systems, and full-stack development.</p>
           <div class="team-actions">
             <a href="#contact" class="btn">Start a Project</a>
             <a href="#numbers" class="team-link">See selected work</a>
@@ -176,6 +188,7 @@
             </div>
           </div>
           <figcaption><b>Abubaker Maqsood</b><span>Agentic AI Developer | Automation &amp; ERP Engineer</span></figcaption>
+          <p class="team-badge">Teaching Web Development with AI — MIST, since Dec 2026</p>
         </figure>
       </div>
 
@@ -183,102 +196,14 @@
         <h3 class="team-how-title">How I Work</h3>
         <div class="team-marquee" tabindex="0" aria-label="How I Work">
           <div class="team-marquee-track">
-            <div class="team-step"><span>01</span><h4>Understand the problem</h4><p>Capture requirements, model the business logic, and pinpoint the operational bottlenecks that matter.</p></div>
-            <div class="team-step"><span>02</span><h4>Design the system</h4><p>Architect reliable data flows, API contracts, and human-in-the-loop controls.</p></div>
-            <div class="team-step"><span>03</span><h4>Build and connect</h4><p>Implement AI agents, backend services, and workflow integrations.</p></div>
-            <div class="team-step"><span>04</span><h4>Ship the right solution</h4><p>Test rigorously and deploy maintainable, production-ready software.</p></div>
-            <div class="team-step" aria-hidden="true"><span>01</span><h4>Understand the problem</h4><p>Capture requirements, model the business logic, and pinpoint the operational bottlenecks that matter.</p></div>
-            <div class="team-step" aria-hidden="true"><span>02</span><h4>Design the system</h4><p>Architect reliable data flows, API contracts, and human-in-the-loop controls.</p></div>
-            <div class="team-step" aria-hidden="true"><span>03</span><h4>Build and connect</h4><p>Implement AI agents, backend services, and workflow integrations.</p></div>
-            <div class="team-step" aria-hidden="true"><span>04</span><h4>Ship the right solution</h4><p>Test rigorously and deploy maintainable, production-ready software.</p></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROCESS -->
-  <section id="process" class="process">
-    <!-- CONTENT: Process -->
-    <p class="label">ENGINEERING WORKFLOW</p>
-    <div class="steps">
-      <div class="step reveal"><span>01</span>
-        <div class="wf-card" tabindex="0" role="button" aria-label="Step 1: Requirements Analysis. Show image" aria-pressed="false">
-          <div class="wf-inner">
-            <div class="wf-front">
-              <span class="wf-icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 5V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1"/><path d="M9 13l2 2 4-4.5"/></svg></span>
-              <h3>Requirements Analysis</h3><p>Define system requirements, business logic, and technical objectives.</p>
-            </div>
-            <div class="wf-back" aria-hidden="true">
-              <!-- REPLACE: assets/img/workflow/step-01.jpg -->
-              <div class="wf-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>IMAGE 01</span></div>
-              <img class="wf-img" hidden alt="" data-src="assets/img/workflow/step-01.jpg">
-              <div class="wf-cap"><b>01</b> Requirements Analysis</div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="step reveal"><span>02</span>
-        <div class="wf-card" tabindex="0" role="button" aria-label="Step 2: System Architecture. Show image" aria-pressed="false">
-          <div class="wf-inner">
-            <div class="wf-front">
-              <span class="wf-icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="5.5" r="2.5"/><circle cx="6" cy="18.5" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M12 8v4"/><path d="M12 12H6v4"/><path d="M12 12h6v4"/></svg></span>
-              <h3>System Architecture</h3><p>Design scalable architecture, data flows, API structures, and integration strategies.</p>
-            </div>
-            <div class="wf-back" aria-hidden="true">
-              <!-- REPLACE: assets/img/workflow/step-02.jpg -->
-              <div class="wf-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>IMAGE 02</span></div>
-              <img class="wf-img" hidden alt="" data-src="assets/img/workflow/step-02.jpg">
-              <div class="wf-cap"><b>02</b> System Architecture</div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="step reveal"><span>03</span>
-        <div class="wf-card" tabindex="0" role="button" aria-label="Step 3: Development &amp; Integration. Show image" aria-pressed="false">
-          <div class="wf-inner">
-            <div class="wf-front">
-              <span class="wf-icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 8l-4 4 4 4"/><path d="M16 8l4 4-4 4"/><path d="M13.5 6l-3 12"/></svg></span>
-              <h3>Development &amp; Integration</h3><p>Engineer AI agents, backend services, automation pipelines, and interconnected systems.</p>
-            </div>
-            <div class="wf-back" aria-hidden="true">
-              <!-- REPLACE: assets/img/workflow/step-03.jpg -->
-              <div class="wf-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>IMAGE 03</span></div>
-              <img class="wf-img" hidden alt="" data-src="assets/img/workflow/step-03.jpg">
-              <div class="wf-cap"><b>03</b> Development &amp; Integration</div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="step reveal"><span>04</span>
-        <div class="wf-card" tabindex="0" role="button" aria-label="Step 4: Testing &amp; Optimization. Show image" aria-pressed="false">
-          <div class="wf-inner">
-            <div class="wf-front">
-              <span class="wf-icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 17a8 8 0 1 1 15 0"/><path d="M12 17l3.5-4.5"/><circle cx="12" cy="17" r="1"/></svg></span>
-              <h3>Testing &amp; Optimization</h3><p>Validate functionality, debug workflows, optimize performance, and ensure system reliability.</p>
-            </div>
-            <div class="wf-back" aria-hidden="true">
-              <!-- REPLACE: assets/img/workflow/step-04.jpg -->
-              <div class="wf-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>IMAGE 04</span></div>
-              <img class="wf-img" hidden alt="" data-src="assets/img/workflow/step-04.jpg">
-              <div class="wf-cap"><b>04</b> Testing &amp; Optimization</div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="step reveal"><span>05</span>
-        <div class="wf-card" tabindex="0" role="button" aria-label="Step 5: Deployment &amp; Delivery. Show image" aria-pressed="false">
-          <div class="wf-inner">
-            <div class="wf-front">
-              <span class="wf-icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 18a4.5 4.5 0 0 1-.5-9 6 6 0 0 1 11.5 1.5A3.5 3.5 0 0 1 17.5 18"/><path d="M12 20v-8"/><path d="M9 14.5l3-3 3 3"/></svg></span>
-              <h3>Deployment &amp; Delivery</h3><p>Deploy production-ready solutions with maintainable code and reliable integrations.</p>
-            </div>
-            <div class="wf-back" aria-hidden="true">
-              <!-- REPLACE: assets/img/workflow/step-05.jpg -->
-              <div class="wf-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>IMAGE 05</span></div>
-              <img class="wf-img" hidden alt="" data-src="assets/img/workflow/step-05.jpg">
-              <div class="wf-cap"><b>05</b> Deployment &amp; Delivery</div>
-            </div>
+            <div class="team-step"><span>01</span><h4>Understand the problem</h4><p>Capture requirements, model the business logic, and set technical objectives around the operational bottlenecks that matter.</p></div>
+            <div class="team-step"><span>02</span><h4>Design the system</h4><p>Architect scalable systems: reliable data flows, API contracts, integration strategy, and human-in-the-loop controls.</p></div>
+            <div class="team-step"><span>03</span><h4>Build and connect</h4><p>Implement AI agents, backend services, automation pipelines, and interconnected workflow integrations.</p></div>
+            <div class="team-step"><span>04</span><h4>Ship the right solution</h4><p>Validate and debug workflows, optimize performance, then deploy maintainable, production-ready software with reliable integrations.</p></div>
+            <div class="team-step" aria-hidden="true"><span>01</span><h4>Understand the problem</h4><p>Capture requirements, model the business logic, and set technical objectives around the operational bottlenecks that matter.</p></div>
+            <div class="team-step" aria-hidden="true"><span>02</span><h4>Design the system</h4><p>Architect scalable systems: reliable data flows, API contracts, integration strategy, and human-in-the-loop controls.</p></div>
+            <div class="team-step" aria-hidden="true"><span>03</span><h4>Build and connect</h4><p>Implement AI agents, backend services, automation pipelines, and interconnected workflow integrations.</p></div>
+            <div class="team-step" aria-hidden="true"><span>04</span><h4>Ship the right solution</h4><p>Validate and debug workflows, optimize performance, then deploy maintainable, production-ready software with reliable integrations.</p></div>
           </div>
         </div>
       </div>
@@ -310,22 +235,14 @@
     <div class="plans">
       <article class="plan reveal"><h3>Starter</h3><p>A focused chatbot for one job.</p>
         <ul><li>Single-purpose AI chatbot (FAQ or support)</li><li>Trained on your content</li><li>Website or WhatsApp embed</li><li>Live in 1 to 2 weeks</li></ul>
-        <span class="price-label">AI Solution</span><div class="price">from <span>$59</span></div><a href="#contact" class="btn dark">Start this</a></article>
+        <span class="price-label">AI Solution</span><div class="price"><small>Fixed-scope quote after a short demo on your data.</small></div><a href="#contact" class="btn dark">Start this</a></article>
       <article class="plan featured reveal"><h3>Studio</h3><p>RAG or voice agent on your data.</p>
         <ul><li>Document ingestion and vector search</li><li>Citation-backed answers or live voice</li><li>Tested on your real data</li><li>Live deployment and handover</li></ul>
-        <span class="price-label">AI Solution</span><div class="price">from <span>$99</span></div><a href="#contact" class="btn">Start this</a></article>
+        <span class="price-label">AI Solution</span><div class="price"><small>Fixed-scope quote after a short demo on your data.</small></div><a href="#contact" class="btn">Start this</a></article>
       <article class="plan reveal"><h3>Signature</h3><p>A complete AI system built around your business.</p>
         <ul><li>Custom agentic AI systems</li><li>Multi-step agents that take actions</li><li>Human-in-the-loop controls</li><li>Deployment and training</li></ul>
-        <span class="price-label">AI Solution</span><div class="price">from <span>$399</span></div><a href="#contact" class="btn dark">Start this</a></article>
+        <span class="price-label">AI Solution</span><div class="price"><small>Fixed-scope quote after a short demo on your data.</small></div><a href="#contact" class="btn dark">Start this</a></article>
     </div>
-  </section>
-
-  <!-- NOTES -->
-  <!-- FUTURE NOTES: Railway fastembed fix / Supabase to Neon move / WhatsApp sandbox limits / Approval-first agents -->
-  <!-- CONTENT: Notes -->
-  <section class="notes reveal">
-    <p class="label">AI-POWERED AUTOMATION</p>
-    <a href="#contact" class="note"><time>AI APPOINTMENT AGENT</time><h3>Turn Every Inquiry Into a Confirmed Appointment.</h3><p>Transform customer inquiries into confirmed bookings with an intelligent AI appointment agent. It handles conversations, checks availability, schedules appointments, and sends confirmations automatically — 24/7. Designed for clinics, consultancies, salons, agencies, and service-based businesses.</p></a>
   </section>
 
   <!-- CONTACT -->
@@ -333,12 +250,12 @@
     <h2 class="label big-label">Let’s Talk!</h2>
     <form id="form" class="madlib">
       <!-- CONTENT: Contact sentence (prototype: button does nothing, type="button") -->
-      <p>Hey Abubaker, my name is <input name="name" placeholder="name" required> and I’m writing from <input name="company" placeholder="company" required>. I’d like to <input name="goal" placeholder="describe your project" required>. My budget is roughly
-        <select name="budget" required><option value="" disabled selected>select a budget</option><option>Under $99</option><option>$99 to $399</option><option>$399 and above</option><option>Not sure yet</option></select>
+      <p>Hey Abubaker, my name is <input name="name" placeholder="name" required> and I’m writing from <input name="company" placeholder="company" required>. I’d like to <input name="goal" placeholder="describe your project" required>. The project is roughly
+        <select name="budget" required><option value="" disabled selected>select a size</option><option>Small and focused</option><option>Mid-size system</option><option>Large or ongoing</option><option>Not sure yet</option></select>
         and I’d like to start
         <select name="time" required><option value="" disabled selected>choose a timeframe</option><option>As soon as possible</option><option>Within 2 weeks</option><option>This month</option><option>Just exploring</option></select>.
         You can contact me at <input type="email" name="email" placeholder="email address" required>. Looking forward to your reply!</p>
-      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;overflow:hidden">
       <button class="btn" type="submit">Get in Touch</button>
       <p class="form-error" id="formError" role="alert" hidden></p>
       <p class="thanks" id="thanks" hidden>Thank you — I’ll be in touch within two working days.</p>
@@ -353,6 +270,9 @@
     <details><summary>Can you help with strategy, not just code?</summary><p>Yes. Before building, I check whether AI is the right tool. If a simple automation does the job, I will say so.</p></details>
     <details><summary>How long does a typical project take?</summary><p>A focused chatbot is typically live in 1 to 2 weeks. RAG, voice agents, and full systems depend on scope, so I give you a timeline in the fixed-scope plan before work starts.</p></details>
     <details><summary>What if I don’t know exactly what I need?</summary><p>That is the most common starting point. I begin with a small proof of concept on your real data, so you can see what works before committing.</p></details>
+    <details><summary>What are the running costs?</summary><p>You pay the providers directly in your own accounts — phone number, per-minute voice usage, and model usage. No markup from me. I estimate your monthly cost from your volume before we start, so there are no surprises.</p></details>
+    <details><summary>Can I see it working before I commit?</summary><p>Yes. I start with a short demo on your real data — your services, your documents, or your call flow — so you can judge the answers before we talk scope.</p></details>
+    <details><summary>What happens after launch?</summary><p>Every build includes a support period for tuning answers and fixing issues. Scope stays fixed; support is generous.</p></details>
   </section>
 </main>
 
@@ -377,7 +297,6 @@
 <script src="assets/js/main.js" defer></script>
 <script src="assets/js/focus.js" defer></script>
 <script src="assets/js/how-i-work.js" defer></script>
-<script src="assets/js/workflow.js" defer></script>
 <script src="assets/js/about-flip.js" defer></script>
 </body>
 </html>

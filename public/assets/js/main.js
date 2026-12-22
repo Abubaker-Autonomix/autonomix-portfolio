@@ -432,17 +432,17 @@ if (!reduce && fine) {
 
   const SECTIONS = [
     [
-      { title: 'Starter', desc: 'A focused chatbot for one job.', points: ['Single-purpose AI chatbot (FAQ or support)', 'Trained on your content', 'Website or WhatsApp embed', 'Live in 1 to 2 weeks'], label: 'AI Solution', price: 'from <span>$59</span>', btn: 'Start this', featured: false },
-      { title: 'Studio', desc: 'RAG or voice agent on your data.', points: ['Document ingestion and vector search', 'Citation-backed answers or live voice', 'Tested on your real data', 'Live deployment and handover'], label: 'AI Solution', price: 'from <span>$99</span>', btn: 'Start this', featured: true },
-      { title: 'Signature', desc: 'A complete AI system built around your business.', points: ['Custom agentic AI systems', 'Multi-step agents that take actions', 'Human-in-the-loop controls', 'Deployment and training'], label: 'AI Solution', price: 'from <span>$399</span>', btn: 'Start this', featured: false }
+      { title: 'Starter', desc: 'A focused chatbot for one job.', points: ['Single-purpose AI chatbot (FAQ or support)', 'Trained on your content', 'Website or WhatsApp embed', 'Live in 1 to 2 weeks'], label: 'AI Solution', price: '<small>Fixed-scope quote after a short demo on your data.</small>', btn: 'Start this', featured: false },
+      { title: 'Studio', desc: 'RAG or voice agent on your data.', points: ['Document ingestion and vector search', 'Citation-backed answers or live voice', 'Tested on your real data', 'Live deployment and handover'], label: 'AI Solution', price: '<small>Fixed-scope quote after a short demo on your data.</small>', btn: 'Start this', featured: true },
+      { title: 'Signature', desc: 'A complete AI system built around your business.', points: ['Custom agentic AI systems', 'Multi-step agents that take actions', 'Human-in-the-loop controls', 'Deployment and training'], label: 'AI Solution', price: '<small>Fixed-scope quote after a short demo on your data.</small>', btn: 'Start this', featured: false }
     ],
     [
-      { title: 'Website Plugin Integration', desc: 'Add AI and automation to your existing website.', points: ['AI chatbot or smart search on your current site', 'WhatsApp, CRM, payment and email integrations', 'Works with your existing site, no rebuild', 'Tested and handed over with documentation'], label: 'Web Development', price: 'from <span>$59</span>', btn: 'Get a quote', featured: false },
+      { title: 'Website Plugin Integration', desc: 'Add AI and automation to your existing website.', points: ['AI chatbot or smart search on your current site', 'WhatsApp, CRM, payment and email integrations', 'Works with your existing site, no rebuild', 'Tested and handed over with documentation'], label: 'Web Development', price: '<small>Fixed-scope quote after a short demo on your data.</small>', btn: 'Get a quote', featured: false },
       { title: 'Custom Software', desc: 'Built around how your business runs.', points: ['Web apps, dashboards and internal tools', 'Backend services and APIs', 'Integrations with your existing tools', 'Scoped after a free discovery call'], label: 'Custom Software', price: '<span>Custom quote</span>', btn: 'Get a quote', featured: true },
       { title: 'ERP Customization', desc: 'Make your ERP fit the way you work.', points: ['ERP modules, reports and workflows', 'Automation of repetitive back-office tasks', 'Connect your ERP with other systems and AI', 'Scoped after a free discovery call'], label: 'ERP Development', price: '<span>Custom quote</span>', btn: 'Get a quote', featured: false }
     ],
     [
-      { title: 'Embedded Engineer', desc: 'A forward deployed engineer (FDE) inside your team.', points: ['Works inside your team, tools and chat', 'Builds directly on your data and systems', 'Weekly demos and progress reports', 'Cancel with notice'], label: 'Enterprise AI', price: 'from <span>$299</span> <small style="font-size:.5em;opacity:.65;font-weight:400">/month</small>', btn: 'Book a call', featured: true }
+      { title: 'Embedded Engineer', desc: 'A forward deployed engineer (FDE) inside your team.', points: ['Works inside your team, tools and chat', 'Builds directly on your data and systems', 'Weekly demos and progress reports', 'Cancel with notice'], label: 'Enterprise AI', price: '<small>Fixed-scope quote after a short demo on your data.</small>', btn: 'Book a call', featured: true }
     ]
   ];
 

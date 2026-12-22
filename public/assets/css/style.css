@@ -464,3 +464,27 @@ html.menu-open .overlay:has(a:hover) a:not(:hover){filter:blur(3px);color:#8a8a8
 /* 7) header: a very light blur behind it that fades out downward, so it still reads as transparent */
 .nav::before{content:"";position:absolute;inset:0 0 -14px 0;z-index:-1;pointer-events:none;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
 html.menu-open .nav::before{display:none}
+
+/* ===== Offer-first hero headline, Appointment Agent block and About badge ===== */
+.intro .team-actions{margin-top:clamp(24px,3vw,40px)}
+.note-hook{color:var(--ink)!important;font-weight:600;margin-top:4px;font-size:clamp(16px,1.5vw,20px)}
+.note .team-actions{margin-top:22px}
+.note-sub{margin-top:14px;font-size:14px;color:#777!important}
+.team-badge{display:inline-block;margin-top:14px;padding:8px 14px;border:1px solid #333;border-radius:99px;color:#ddd;font-size:12px;font-weight:600;letter-spacing:.02em;line-height:1.3}
+.team-badge::before{content:"";display:inline-block;width:7px;height:7px;margin-right:9px;border-radius:50%;background:var(--accent);vertical-align:1px}
+.price small{display:block;line-height:1.35}
+
+/* ===== Small screens: no sideways scroll, and tap targets of at least 44px ===== */
+.intro{overflow-x:clip}
+@media(max-width:860px){
+  .nav{padding:6px var(--pad)}
+  .logo{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+  .menu-btn{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:flex-end}
+  .toggle button{min-height:44px}
+  .madlib input,.madlib select,.dd-btn{min-height:44px}
+  .faq summary{padding:7px 0}
+  .news{width:100%}
+  .news input{min-width:0;flex:1 1 auto}
+  .news button{min-height:44px}
+  .foot-links a{display:flex;align-items:center;min-height:44px}
+}
